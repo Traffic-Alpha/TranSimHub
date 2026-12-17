@@ -4,11 +4,17 @@ TranSimHub runs ground traffic, signal controllers, aircraft and V2X communicati
 
 [Examples](examples/README.md) · [中文使用指南](docs/source/interactions.rst) · [Task configuration](examples/config_reference.tshub.yaml)
 
-**TranSimHub Pro** adds 3D rendering. [Contact Traffic-Alpha](https://github.com/Traffic-Alpha/TranSimHub/issues) for evaluation access or commercial licensing.
+## License / 许可协议
 
-## License
+> **All TranSimHub Pro content requires a separate paid license.** You must obtain prior written authorization from the rights holders for any use, including trials, evaluation, academic research and teaching. **Unauthorized use or use beyond the scope of authorization is strictly prohibited. The rights holders will hold violators accountable.**
+>
+> **TranSimHub Pro 的全部内容均须单独付费授权。** 任何使用均须事先取得权利人的书面许可，包括试用、评估、学术研究和教学。**严禁未经授权或超出授权范围使用，违者必究。**
 
-The [TranSimHub Research License 1.0](LICENSE) permits free noncommercial academic research and teaching with newly licensed code. Commercial use of that code requires written permission. Previously released Apache 2.0 material retains its original permissions. Third-party components retain their own terms.
+The [TranSimHub Research License 1.0](LICENSE) permits free use of covered **Community** materials for noncommercial academic research and teaching. Commercial use requires a separate written license. Neither permission grants access to or use of Pro content. Third-party terms remain in effect.
+
+[TranSimHub 研究许可协议 1.0](LICENSE) 允许免费使用本协议涵盖的**社区版**内容开展非商业性学术研究和教学。商业用途须另行取得书面许可。上述社区版许可均不授予访问或使用 Pro 版内容的权利。第三方组件遵循各自的许可条款。
+
+[Contact Traffic-Alpha for licensing / 联系 Traffic-Alpha 申请授权](https://github.com/Traffic-Alpha/TranSimHub/issues)
 
 ## Installation
 

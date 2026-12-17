@@ -1,23 +1,22 @@
 TranSimHub Research License 1.0
 ================================
 
-1. Scope and prior releases
+1. Scope
 
-This license covers new TranSimHub code and documentation that the relevant
-copyright holders make available under these terms, starting with the revision
-that first includes this license. Each holder grants only the rights they
-control. The terms apply to covered material in source and compiled forms.
+Sections 2 and 3 apply only to TranSimHub Community code and documentation
+that the copyright holders make available under these terms, in source or
+compiled form. Section 4 governs all TranSimHub Pro content. Each rights
+holder grants only the rights they control.
 
-Material previously released under the Apache License 2.0 retains its
-original license. This includes previously released rendering code.
-Nothing here limits any rights already granted under that license. The full
-Apache License 2.0 follows below for that material.
+This license does not alter rights granted under the Apache License 2.0.
+The full text of the Apache License 2.0 appears below.
 
-Third-party components, dependencies, datasets, maps, models and other assets
-remain subject to their respective terms. This license grants no rights in the
-separately distributed TSHub Towns or TSHub Assets datasets.
+Third-party materials, including components, dependencies, datasets, maps,
+models and other assets, remain subject to their respective terms. This
+license grants no rights in the separately distributed TSHub Towns or
+TSHub Assets datasets.
 
-2. Free noncommercial academic use
+2. Free noncommercial academic use of TranSimHub Community
 
 Subject to sections 3 and 4, the copyright holders grant a worldwide,
 nonexclusive, royalty-free license to use, copy and modify the covered material
@@ -27,7 +26,7 @@ code and modifications for these purposes if you include this license, preserve
 applicable copyright and attribution notices, and clearly mark modified files.
 Recipients receive the same rights directly from the copyright holders.
 
-3. Commercial use
+3. Commercial use of TranSimHub Community
 
 Commercial use of covered material requires a separate written commercial
 license before use. This includes internal research or evaluation for a
@@ -38,17 +37,38 @@ Ordinary academic salaries, tuition and research grants alone do not make
 academic work commercial. Work performed to deliver a product or service to
 a commercial client requires a commercial license.
 
-4. Rendering
+4. TranSimHub Pro / 专业版授权
 
-Using covered TranSimHub Pro rendering code to generate rendered images, video or
-simulated sensor imagery requires a separate paid written rendering license,
-including for academic use. The free grant in section 2 permits importing
-modules and using interfaces for non-rendering simulation and recording.
-Section 1 continues to apply to previously licensed rendering code.
+All content supplied as part of TranSimHub Pro requires a separate paid
+Pro license. This includes, without limitation, source code, binaries,
+modules, APIs, tools, documentation, examples, configurations, models,
+data, assets and updates, whether obtained together or separately.
+
+You must obtain prior written authorization from the rights holders for
+any use of all or part of Pro, including trials, evaluation, research,
+teaching and commercial use. You may access, install, run, integrate,
+copy, modify, distribute or make Pro content available to others only
+to the extent expressly permitted by your written Pro license.
+
+A Community license does not authorize use of Pro. Repository access,
+possession of a copy or submission of a license request does not grant
+authorization. Unauthorized use or use beyond the scope of authorization
+is strictly prohibited. The rights holders will hold violators accountable.
+
+TranSimHub Pro 的全部内容均须单独取得付费的 Pro 版许可，包括但不限于
+源代码、二进制文件、模块、接口、工具、文档、示例、配置、模型、数据、
+素材及更新。无论整体还是单独取得，均适用本条。
+
+使用 Pro 版的全部或任何部分，均须事先取得权利人的书面授权，包括试用、
+评估、科研、教学和商业用途。仅可在 Pro 版书面许可明确授权的范围内访问、
+安装、运行、集成、复制、修改、分发 Pro 版内容或将其提供给他人。
+
+持有社区版许可、获得仓库访问权限、持有副本或提交许可申请均不代表已获
+Pro 版授权。严禁未经授权或超出授权范围使用。权利人将追究违规者的责任。
 
 5. Licensing requests and reserved rights
 
-For commercial or rendering licenses, contact the Traffic-Alpha maintainers
+For Community commercial licenses or Pro licenses, contact Traffic-Alpha
 through https://github.com/Traffic-Alpha/TranSimHub/issues to arrange a private
 discussion. An inquiry alone does not grant permission. Other uses require
 prior written permission from the relevant rights holders. All rights not
@@ -63,8 +83,8 @@ copyright holders are not liable for losses arising from use of the material.
 
 End of TranSimHub Research License 1.0
 
-Apache License 2.0 for previously licensed material
-===================================================
+Apache License 2.0
+==================
 
                                  Apache License
                            Version 2.0, January 2004
