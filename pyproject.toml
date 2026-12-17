@@ -7,7 +7,7 @@ name = "tshub"
 dynamic = ["version"]
 description = "TranSimHub, a unified air-ground simulator for traffic control and decision making"
 readme = "README.md"
-license = "LicenseRef-TranSimHub-Research-1.0 AND Apache-2.0"
+license = "LicenseRef-TranSimHub-Research-1.0"
 license-files = ["LICENSE"]
 authors = [{name = "Traffic-Alpha"}]
 requires-python = ">=3.12"
