@@ -1,7 +1,7 @@
 信号灯输出
 ===============
 
-在 `TransSimHub` 中提供了 `generate_traffic_lights_additions` 的工具，来生成 `.add.xml` 文件，从而在模拟过程中保存交通灯状态的一些可能性。
+在 `TranSimHub` 中提供了 `write_tls_outputs` 工具，来生成 `.add.xml` 文件，从而在模拟过程中保存交通灯状态的一些可能性。
 这些保存的结果主要用于评估自适应交通灯算法。
 详细内容可以参考 `Traffic Lights Output <https://sumo.dlr.de/docs/Simulation/Output/Traffic_Lights.html>`_。
 
@@ -10,16 +10,16 @@
 ~~~~~~~~~~~~~~~~~~~~~
 
 
-我们使用 `sumo_tools` 中的 `generate_traffic_lights_additions` 工具可以生成自定义的 `.add.xml` 文件。
-下面是整体的流程，完成的代码见 `Traffic Lights Output Example <https://github.com/Traffic-Alpha/TransSimHub/blob/main/examples/sumo_tools/additional_file/tls_additions.py>`_。
+我们使用 `sumo_tools.additionals` 中的 `write_tls_outputs` 工具可以生成自定义的 `.add.xml` 文件。
+下面是整体的流程，完整的代码见 `Traffic Lights Output Example <https://github.com/Traffic-Alpha/TranSimHub/blob/main/examples/scenario/detectors/tls_outputs.py>`_。
 
 .. code-block:: python
 
-    from tshub.sumo_tools.additional_files.traffic_light_additions import generate_traffic_lights_additions
+    from tshub.scenario.detectors import write_tls_outputs
 
-    generate_traffic_lights_additions(
-        network_file='xxx.net.xml',
-        output_file='./tls.add.xml'
+    write_tls_outputs(
+        net_file='xxx.net.xml',
+        output_file='./tls.add.xml',
     )
 
 运行上面的代码，可以生成如下的配置文件。

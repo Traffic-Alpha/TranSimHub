@@ -1,4 +1,4 @@
-TransSimHub 使用例子
+TranSimHub 使用例子
 ===============================
 
 .. toctree:: 

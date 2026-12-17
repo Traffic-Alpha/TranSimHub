@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 路口四个方向的行人: 直行穿过路口 (经过人行横道), 每个方向每 8 s 一人 -->
+<routes>
+    <personFlow id="ped_n2s" begin="0" end="3600" period="8"><walk from="gsndj_n7" to="gsndj_s5"/></personFlow>
+    <personFlow id="ped_s2n" begin="2" end="3600" period="8"><walk from="gsndj_s4" to="gsndj_n6"/></personFlow>
+    <personFlow id="ped_e2w" begin="4" end="3600" period="8"><walk from="29257863#2" to="29257863#5"/></personFlow>
+    <personFlow id="ped_w2e" begin="6" end="3600" period="8"><walk from="161701303#7.248" to="161701303#10"/></personFlow>
+</routes>

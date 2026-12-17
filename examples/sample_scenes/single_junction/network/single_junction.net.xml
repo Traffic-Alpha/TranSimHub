@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" junctionLinkDetail="20" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-453088.32,-4425466.14" convBoundary="1619.89,782.70,1944.46,1103.08" origBoundary="116.268931,39.793594,117.125669,40.145385" projParameter="+proj=utm +zone=50 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.secondary" priority="11" numLanes="1" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" oneway="1"/>
+
+    <edge id=":ftddj_frj_w0" function="walkingarea">
+        <lane id=":ftddj_frj_w0_0" index="0" allow="pedestrian" speed="2.78" length="30.80" width="2.00" shape="1882.68,1107.05 1881.03,1108.19 1908.03,1089.57 1906.38,1090.70"/>
+    </edge>
+    <edge id=":htddj_gsndj_0" function="internal">
+        <lane id=":htddj_gsndj_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.69" length="5.81" shape="1779.13,953.96 1778.71,953.39 1778.30,952.87 1777.88,952.40 1777.45,951.98 1777.02,951.62 1776.59,951.31 1776.16,951.05 1775.72,950.84 1775.27,950.68 1774.83,950.58 1774.63,950.56"/>
+    </edge>
+    <edge id=":htddj_gsndj_1" function="internal">
+        <lane id=":htddj_gsndj_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="33.56" shape="1779.13,953.96 1777.78,951.91 1776.64,950.01 1775.68,948.25 1774.88,946.60 1774.21,945.05 1773.65,943.60 1773.16,942.21 1772.72,940.87 1772.30,939.58 1771.88,938.30 1771.42,937.03 1770.91,935.76 1770.31,934.46 1769.61,933.12 1768.76,931.72 1767.74,930.25 1766.54,928.69 1765.11,927.02 1763.44,925.24"/>
+        <lane id=":htddj_gsndj_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="33.56" shape="1781.76,952.14 1780.39,950.06 1779.23,948.13 1778.25,946.34 1777.44,944.67 1776.75,943.10 1776.17,941.62 1775.67,940.21 1775.21,938.86 1774.78,937.55 1774.34,936.26 1773.88,934.97 1773.35,933.68 1772.74,932.36 1772.01,931.00 1771.14,929.58 1770.11,928.09 1768.88,926.51 1767.43,924.82 1765.73,923.01"/>
+        <lane id=":htddj_gsndj_1_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="33.56" shape="1784.40,950.32 1783.00,948.21 1781.82,946.25 1780.82,944.43 1779.99,942.74 1779.29,941.15 1778.69,939.65 1778.18,938.22 1777.71,936.85 1777.26,935.52 1776.81,934.21 1776.33,932.91 1775.79,931.60 1775.16,930.26 1774.42,928.88 1773.53,927.45 1772.48,925.93 1771.22,924.33 1769.75,922.61 1768.02,920.77"/>
+    </edge>
+    <edge id=":htddj_gsndj_4" function="internal">
+        <lane id=":htddj_gsndj_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.37" length="29.56" shape="1787.03,948.51 1785.88,946.74 1784.89,945.00 1784.05,943.29 1783.36,941.60 1782.82,939.93 1782.44,938.28 1782.20,936.66 1782.12,935.07 1782.20,933.50 1782.42,931.95 1782.80,930.42 1783.33,928.92 1784.01,927.44 1784.85,925.99 1785.83,924.56 1786.97,923.16 1788.26,921.78"/>
+        <lane id=":htddj_gsndj_4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.46" length="24.66" shape="1789.66,946.69 1788.69,945.18 1787.84,943.70 1787.12,942.24 1786.53,940.79 1786.07,939.37 1785.74,937.97 1785.54,936.58 1785.47,935.22 1785.53,933.88 1785.72,932.56 1786.04,931.26 1786.50,929.98 1787.08,928.72 1787.79,927.48 1788.63,926.26 1789.60,925.07 1790.32,924.29"/>
+    </edge>
+    <edge id=":htddj_gsndj_18" function="internal">
+        <lane id=":htddj_gsndj_18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.69" length="4.36" shape="1774.63,950.56 1774.37,950.53 1773.92,950.53 1773.46,950.58 1773.00,950.68 1772.54,950.84 1772.07,951.05 1771.59,951.31 1771.12,951.62 1770.64,951.98"/>
+    </edge>
+    <edge id=":htddj_gsndj_19" function="internal">
+        <lane id=":htddj_gsndj_19_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.37" length="4.06" shape="1788.26,921.78 1789.71,920.42 1791.30,919.08"/>
+        <lane id=":htddj_gsndj_19_1" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.46" length="4.02" shape="1790.32,924.29 1790.70,923.89 1791.93,922.73 1793.29,921.59"/>
+    </edge>
+    <edge id=":htddj_gsndj_6" function="internal">
+        <lane id=":htddj_gsndj_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.58" length="4.63" shape="1801.30,931.73 1800.87,932.08 1800.49,932.44 1800.14,932.80 1799.84,933.17 1799.57,933.55 1799.35,933.93 1799.17,934.32 1799.02,934.71 1798.92,935.11 1798.86,935.52"/>
+    </edge>
+    <edge id=":htddj_gsndj_7" function="internal">
+        <lane id=":htddj_gsndj_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="36.80" shape="1799.32,929.22 1768.63,949.49"/>
+        <lane id=":htddj_gsndj_7_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="36.80" shape="1797.33,926.71 1766.61,947.01"/>
+    </edge>
+    <edge id=":htddj_gsndj_9" function="internal">
+        <lane id=":htddj_gsndj_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.09" length="26.88" shape="1795.35,924.20 1793.91,925.25 1792.48,926.16 1791.04,926.93 1789.60,927.57 1788.16,928.07 1786.73,928.43 1785.29,928.66 1783.85,928.75 1782.41,928.71 1780.97,928.53 1779.54,928.21 1778.10,927.76 1776.66,927.17 1775.22,926.44 1773.78,925.58 1772.34,924.58 1770.90,923.45"/>
+    </edge>
+    <edge id=":htddj_gsndj_20" function="internal">
+        <lane id=":htddj_gsndj_20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.58" length="4.24" shape="1798.86,935.52 1798.84,935.93 1798.86,936.35 1798.92,936.78 1799.02,937.21 1799.16,937.65 1799.34,938.10 1799.56,938.55 1799.82,939.01 1800.12,939.47"/>
+    </edge>
+    <edge id=":htddj_gsndj_21" function="internal">
+        <lane id=":htddj_gsndj_21_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.09" length="3.93" shape="1770.90,923.45 1769.46,922.18 1768.02,920.77"/>
+    </edge>
+    <edge id=":htddj_gsndj_10" function="internal">
+        <lane id=":htddj_gsndj_10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.25" length="9.11" shape="1777.38,911.63 1778.19,912.46 1778.98,913.23 1779.75,913.94 1780.50,914.58 1781.23,915.16 1781.94,915.68 1782.63,916.13 1783.29,916.52 1783.94,916.84 1784.57,917.10"/>
+    </edge>
+    <edge id=":htddj_gsndj_11" function="internal">
+        <lane id=":htddj_gsndj_11_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="35.21" shape="1775.09,913.87 1776.92,915.79 1778.56,917.53 1780.05,919.10 1781.39,920.53 1782.61,921.84 1783.72,923.06 1784.75,924.21 1785.72,925.31 1786.64,926.39 1787.53,927.48 1788.41,928.59 1789.31,929.75 1790.23,930.98 1791.21,932.31 1792.25,933.77 1793.38,935.37 1794.62,937.14 1795.98,939.11 1797.49,941.29"/>
+        <lane id=":htddj_gsndj_11_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="35.21" shape="1772.80,916.10 1774.60,918.00 1776.22,919.71 1777.68,921.26 1779.00,922.67 1780.20,923.96 1781.30,925.16 1782.31,926.29 1783.27,927.37 1784.17,928.44 1785.05,929.51 1785.92,930.60 1786.80,931.74 1787.71,932.96 1788.67,934.27 1789.70,935.70 1790.81,937.28 1792.03,939.02 1793.37,940.96 1794.86,943.11"/>
+    </edge>
+    <edge id=":htddj_gsndj_13" function="internal">
+        <lane id=":htddj_gsndj_13_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.77" length="29.77" shape="1770.51,918.34 1771.86,919.86 1773.04,921.38 1774.05,922.89 1774.88,924.41 1775.55,925.92 1776.03,927.44 1776.35,928.95 1776.49,930.46 1776.46,931.97 1776.25,933.48 1775.87,934.99 1775.32,936.50 1774.60,938.00 1773.70,939.51 1772.63,941.01 1771.38,942.51 1769.97,944.01 1769.61,944.34"/>
+    </edge>
+    <edge id=":htddj_gsndj_22" function="internal">
+        <lane id=":htddj_gsndj_22_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.25" length="5.01" shape="1784.57,917.10 1785.18,917.30 1785.77,917.43 1786.34,917.50 1786.88,917.50 1787.41,917.44 1787.92,917.32 1788.41,917.14 1788.87,916.89 1789.32,916.57"/>
+    </edge>
+    <edge id=":htddj_gsndj_23" function="internal">
+        <lane id=":htddj_gsndj_23_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.77" length="4.01" shape="1769.61,944.34 1768.38,945.51 1766.61,947.01"/>
+    </edge>
+    <edge id=":htddj_gsndj_14" function="internal">
+        <lane id=":htddj_gsndj_14_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.75" length="9.34" shape="1758.37,936.82 1759.31,936.06 1760.17,935.32 1760.96,934.60 1761.68,933.89 1762.32,933.20 1762.88,932.52 1763.37,931.86 1763.79,931.22 1764.13,930.59 1764.40,929.98 1764.44,929.86"/>
+    </edge>
+    <edge id=":htddj_gsndj_15" function="internal">
+        <lane id=":htddj_gsndj_15_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="36.78" shape="1760.38,939.31 1789.32,916.57"/>
+        <lane id=":htddj_gsndj_15_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="36.78" shape="1762.40,941.80 1791.30,919.08"/>
+    </edge>
+    <edge id=":htddj_gsndj_17" function="internal">
+        <lane id=":htddj_gsndj_17_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.57" length="28.22" shape="1764.41,944.28 1766.26,942.90 1768.06,941.66 1769.82,940.59 1771.54,939.68 1773.22,938.92 1774.85,938.32 1776.45,937.88 1778.00,937.60 1779.50,937.48 1780.97,937.51 1782.39,937.70 1783.77,938.05 1785.10,938.56 1786.40,939.22 1787.65,940.05 1788.85,941.03 1789.67,941.83"/>
+    </edge>
+    <edge id=":htddj_gsndj_24" function="internal">
+        <lane id=":htddj_gsndj_24_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.75" length="5.01" shape="1764.44,929.86 1764.59,929.39 1764.71,928.81 1764.75,928.25 1764.72,927.71 1764.61,927.18 1764.43,926.67 1764.17,926.18 1763.84,925.70 1763.44,925.24"/>
+    </edge>
+    <edge id=":htddj_gsndj_25" function="internal">
+        <lane id=":htddj_gsndj_25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.57" length="4.02" shape="1789.67,941.83 1790.02,942.17 1791.14,943.47 1792.22,944.92"/>
+    </edge>
+    <edge id=":htddj_gsndj_c0" function="crossing" crossingEdges="161701303#10 29257863#2">
+        <lane id=":htddj_gsndj_c0_0" index="0" allow="pedestrian" speed="2.78" length="28.71" width="4.00" shape="1800.31,936.92 1776.68,953.22" outlineShape="1801.52,938.51 1777.73,954.92 1776.83,953.64 1775.82,952.79 1774.80,952.33 1774.48,952.30 1801.75,933.49 1801.41,933.81 1800.83,934.67 1800.55,935.57 1800.55,936.52 1800.85,937.52"/>
+    </edge>
+    <edge id=":htddj_gsndj_c1" function="crossing" crossingEdges="gsndj_s5 gsndj_n7">
+        <lane id=":htddj_gsndj_c1_0" index="0" allow="pedestrian" speed="2.78" length="22.50" width="4.00" shape="1786.76,916.56 1800.70,934.22" outlineShape="1788.27,915.24 1802.33,933.06 1801.41,933.81 1800.83,934.67 1800.55,935.57 1800.55,936.52 1800.68,936.94 1799.13,935.46 1785.19,917.80 1784.38,915.31 1785.91,915.84 1787.22,915.84"/>
+    </edge>
+    <edge id=":htddj_gsndj_c2" function="crossing" crossingEdges="29257863#5 161701303#7.248">
+        <lane id=":htddj_gsndj_c2_0" index="0" allow="pedestrian" speed="2.78" length="22.65" width="4.00" shape="1763.69,927.79 1779.92,911.98" outlineShape="1762.22,926.43 1778.59,910.48 1780.70,912.65 1781.46,913.27 1781.31,913.41 1765.09,929.22 1762.54,930.17 1763.06,928.73 1762.98,927.45"/>
+    </edge>
+    <edge id=":htddj_gsndj_c3" function="crossing" crossingEdges="gsndj_n6 gsndj_s4">
+        <lane id=":htddj_gsndj_c3_0" index="0" allow="pedestrian" speed="2.78" length="22.67" width="4.00" shape="1773.20,951.97 1758.95,934.33" outlineShape="1771.71,953.30 1757.34,935.51 1759.70,933.59 1760.37,932.90 1760.51,933.07 1774.76,950.71 1775.78,952.77 1774.80,952.33 1773.77,952.24 1772.71,952.54"/>
+    </edge>
+    <edge id=":htddj_gsndj_w0" function="walkingarea">
+        <lane id=":htddj_gsndj_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.78" width="4.00" shape="1771.64,953.23 1772.90,954.78 1776.16,956.00 1777.81,954.87 1776.83,953.64 1775.82,952.79 1774.80,952.33 1773.77,952.24 1772.71,952.54"/>
+    </edge>
+    <edge id=":htddj_gsndj_w1" function="walkingarea">
+        <lane id=":htddj_gsndj_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.28" width="4.00" shape="1801.44,938.57 1803.09,937.43 1803.53,934.56 1802.30,932.98 1801.41,933.81 1800.83,934.67 1800.55,935.57 1800.55,936.52 1800.85,937.52"/>
+    </edge>
+    <edge id=":htddj_gsndj_w2" function="walkingarea">
+        <lane id=":htddj_gsndj_w2_0" index="0" allow="pedestrian" speed="2.78" length="6.79" width="4.00" shape="1788.33,915.32 1787.09,913.75 1779.97,909.13 1778.52,910.50 1780.70,912.65 1782.64,914.24 1784.38,915.31 1785.91,915.84 1787.22,915.84"/>
+    </edge>
+    <edge id=":htddj_gsndj_w3" function="walkingarea">
+        <lane id=":htddj_gsndj_w3_0" index="0" allow="pedestrian" speed="2.78" length="6.55" width="4.00" shape="1762.29,926.36 1760.86,927.76 1756.12,934.01 1757.35,935.59 1759.70,933.59 1761.42,931.79 1762.54,930.17 1763.06,928.73 1762.98,927.45"/>
+    </edge>
+
+    <edge id="161701303#10" from="htddj_gsndj" to="ftddj_frj" priority="11" type="highway.secondary" spreadType="center" shape="1787.38,927.69 1900.94,1092.32">
+        <lane id="161701303#10_0" index="0" allow="pedestrian" speed="13.89" length="184.82" width="2.00" shape="1802.26,938.00 1907.21,1090.13"/>
+        <lane id="161701303#10_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1800.12,939.47 1905.07,1091.61"/>
+        <lane id="161701303#10_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1797.49,941.29 1902.43,1093.43"/>
+        <lane id="161701303#10_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1794.86,943.11 1899.80,1095.24"/>
+        <lane id="161701303#10_4" index="4" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1792.22,944.92 1897.16,1097.06"/>
+    </edge>
+    <edge id="161701303#7.248" from="gneJ112" to="htddj_gsndj" priority="11" type="highway.secondary" spreadType="center" shape="1650.09,782.70 1787.59,927.94">
+        <lane id="161701303#7.248_0" index="0" allow="pedestrian" speed="13.89" length="181.19" width="2.00" shape="1654.74,778.30 1779.24,909.81"/>
+        <lane id="161701303#7.248_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.19" shape="1652.85,780.09 1777.38,911.63"/>
+        <lane id="161701303#7.248_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.19" shape="1650.53,782.29 1775.09,913.87"/>
+        <lane id="161701303#7.248_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.19" shape="1648.20,784.49 1772.80,916.10"/>
+        <lane id="161701303#7.248_4" index="4" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.19" shape="1645.88,786.69 1770.51,918.34"/>
+    </edge>
+    <edge id="29257863#2" from="ftddj_frj" to="htddj_gsndj" priority="11" type="highway.secondary" spreadType="center" shape="1888.44,1103.08 1774.96,938.39">
+        <lane id="29257863#2_0" index="0" allow="pedestrian" speed="13.89" length="184.82" width="2.00" shape="1881.85,1107.62 1776.99,955.43"/>
+        <lane id="29257863#2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1883.99,1106.14 1779.13,953.96"/>
+        <lane id="29257863#2_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1886.63,1104.33 1781.76,952.14"/>
+        <lane id="29257863#2_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1889.26,1102.51 1784.40,950.32"/>
+        <lane id="29257863#2_4" index="4" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1891.90,1100.70 1787.03,948.51"/>
+        <lane id="29257863#2_5" index="5" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.82" shape="1894.53,1098.88 1789.66,946.69"/>
+    </edge>
+    <edge id="29257863#5" from="htddj_gsndj" to="2513651015" priority="11" type="highway.secondary" spreadType="center" shape="1777.86,936.86 1722.67,880.34 1690.96,851.93 1659.76,823.27 1633.73,798.31">
+        <lane id="29257863#5_0" index="0" allow="pedestrian" speed="13.89" length="181.60" width="2.00" shape="1761.58,927.06 1719.35,883.81 1687.73,855.49 1656.47,826.77 1630.41,801.77"/>
+        <lane id="29257863#5_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.60" shape="1763.44,925.24 1721.15,881.93 1689.48,853.56 1658.25,824.87 1632.21,799.90"/>
+        <lane id="29257863#5_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.60" shape="1765.73,923.01 1723.36,879.62 1691.63,851.19 1660.44,822.54 1634.42,797.59"/>
+        <lane id="29257863#5_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="181.60" shape="1768.02,920.77 1725.58,877.31 1693.78,848.82 1662.63,820.21 1636.64,795.28"/>
+    </edge>
+    <edge id="gsndj_n6" from="htddj_gsndj" to="983924265" priority="11" type="highway.secondary" spreadType="center" shape="1785.90,936.80 1630.44,1062.62">
+        <lane id="gsndj_n6_0" index="0" allow="pedestrian" speed="13.89" length="178.58" width="2.00" shape="1772.27,954.00 1633.46,1066.35"/>
+        <lane id="gsndj_n6_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="178.58" shape="1770.64,951.98 1631.82,1064.33"/>
+        <lane id="gsndj_n6_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="178.58" shape="1768.63,949.49 1629.81,1061.84"/>
+        <lane id="gsndj_n6_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="178.58" shape="1766.61,947.01 1627.80,1059.36"/>
+    </edge>
+    <edge id="gsndj_n7" from="687150902" to="htddj_gsndj" priority="11" type="highway.secondary" spreadType="center" shape="1944.46,815.86 1786.43,938.46">
+        <lane id="gsndj_n7_0" index="0" allow="pedestrian" speed="13.89" length="184.17" width="2.00" shape="1948.38,820.92 1802.91,933.77"/>
+        <lane id="gsndj_n7_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.17" shape="1946.79,818.86 1801.30,931.73"/>
+        <lane id="gsndj_n7_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.17" shape="1944.83,816.33 1799.32,929.22"/>
+        <lane id="gsndj_n7_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.17" shape="1942.87,813.81 1797.33,926.71"/>
+        <lane id="gsndj_n7_4" index="4" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="184.17" shape="1940.90,811.28 1795.35,924.20"/>
+    </edge>
+    <edge id="gsndj_s4" from="1239554964" to="htddj_gsndj" priority="11" type="highway.secondary" spreadType="center" shape="1619.89,1050.40 1777.18,926.88">
+        <lane id="gsndj_s4_0" index="0" allow="pedestrian" speed="13.89" length="179.11" width="2.00" shape="1615.94,1045.37 1756.73,934.80"/>
+        <lane id="gsndj_s4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="179.11" shape="1617.54,1047.41 1758.37,936.82"/>
+        <lane id="gsndj_s4_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="179.11" shape="1619.52,1049.93 1760.38,939.31"/>
+        <lane id="gsndj_s4_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="179.11" shape="1621.50,1052.44 1762.40,941.80"/>
+        <lane id="gsndj_s4_4" index="4" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="179.11" shape="1623.47,1054.96 1764.41,944.28"/>
+    </edge>
+    <edge id="gsndj_s5" from="htddj_gsndj" to="3629417044" priority="11" type="highway.secondary" spreadType="center" shape="1777.89,928.41 1934.80,804.41">
+        <lane id="gsndj_s5_0" index="0" allow="pedestrian" speed="13.89" length="183.68" width="2.00" shape="1787.71,914.53 1931.82,800.64"/>
+        <lane id="gsndj_s5_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="183.68" shape="1789.32,916.57 1933.44,802.68"/>
+        <lane id="gsndj_s5_2" index="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="183.68" shape="1791.30,919.08 1935.42,805.19"/>
+        <lane id="gsndj_s5_3" index="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="183.68" shape="1793.29,921.59 1937.40,807.71"/>
+    </edge>
+
+    <tlLogic id="htddj_gsndj" type="static" programID="0" offset="0">
+        <phase duration="27" state="rrrrrrgGGGrrrrrgGGrGrGr"/>
+        <phase duration="3"  state="rrrrrryyyyrrrrryyyrrrrr"/>
+        <phase duration="6"  state="rrrrrrrrrrGrrrrrrrGrrrr"/>
+        <phase duration="3"  state="rrrrrrrrrryrrrrrrryrrrr"/>
+        <phase duration="27" state="gGGGrrrrrrrgGGrrrrrrGrG"/>
+        <phase duration="3"  state="yyyyrrrrrrryyyrrrrrrrrr"/>
+        <phase duration="6"  state="rrrrGGrrrrrrrrGrrrrrrrr"/>
+        <phase duration="3"  state="rrrryyrrrrrrrryrrrrrrrr"/>
+    </tlLogic>
+
+    <junction id="1239554964" type="dead_end" x="1619.89" y="1050.40" incLanes="" intLanes="" shape="1624.46,1056.22 1615.32,1044.58"/>
+    <junction id="2513651015" type="dead_end" x="1633.73" y="798.31" incLanes="29257863#5_0 29257863#5_1 29257863#5_2 29257863#5_3" intLanes="" shape="1629.72,802.50 1637.74,794.12"/>
+    <junction id="3629417044" type="dead_end" x="1934.80" y="804.41" incLanes="gsndj_s5_0 gsndj_s5_1 gsndj_s5_2 gsndj_s5_3" intLanes="" shape="1931.20,799.86 1938.40,808.96"/>
+    <junction id="687150902" type="dead_end" x="1944.46" y="815.86" incLanes="" intLanes="" shape="1939.92,810.01 1949.00,821.71"/>
+    <junction id="983924265" type="dead_end" x="1630.44" y="1062.62" incLanes="gsndj_n6_0 gsndj_n6_1 gsndj_n6_2 gsndj_n6_3" intLanes="" shape="1634.09,1067.13 1626.79,1058.11"/>
+    <junction id="ftddj_frj" type="dead_end" x="1888.44" y="1103.08" incLanes="161701303#10_0 161701303#10_1 161701303#10_2 161701303#10_3 161701303#10_4" intLanes="" shape="1895.85,1097.97 1881.03,1108.19 1908.03,1089.57 1895.85,1097.97"/>
+    <junction id="gneJ112" type="dead_end" x="1650.09" y="782.70" incLanes="" intLanes="" shape="1644.72,787.79 1655.46,777.61"/>
+    <junction id="htddj_gsndj" type="traffic_light" x="1781.87" y="932.63" incLanes="29257863#2_0 29257863#2_1 29257863#2_2 29257863#2_3 29257863#2_4 29257863#2_5 gsndj_n7_0 gsndj_n7_1 gsndj_n7_2 gsndj_n7_3 gsndj_n7_4 161701303#7.248_0 161701303#7.248_1 161701303#7.248_2 161701303#7.248_3 161701303#7.248_4 gsndj_s4_0 gsndj_s4_1 gsndj_s4_2 gsndj_s4_3 gsndj_s4_4 :htddj_gsndj_w1_0 :htddj_gsndj_w2_0 :htddj_gsndj_w3_0 :htddj_gsndj_w0_0" intLanes=":htddj_gsndj_18_0 :htddj_gsndj_1_0 :htddj_gsndj_1_1 :htddj_gsndj_1_2 :htddj_gsndj_19_0 :htddj_gsndj_19_1 :htddj_gsndj_20_0 :htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_21_0 :htddj_gsndj_22_0 :htddj_gsndj_11_0 :htddj_gsndj_11_1 :htddj_gsndj_23_0 :htddj_gsndj_24_0 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_25_0 :htddj_gsndj_c0_0 :htddj_gsndj_c1_0 :htddj_gsndj_c2_0 :htddj_gsndj_c3_0" shape="1776.17,956.00 1803.09,937.43 1802.63,936.38 1802.63,935.89 1802.78,935.42 1803.08,934.98 1803.53,934.56 1787.09,913.75 1785.60,913.78 1784.52,913.21 1783.22,912.24 1781.70,910.87 1779.96,909.11 1760.86,927.76 1760.96,929.09 1760.37,930.04 1759.37,931.18 1757.95,932.50 1756.10,934.02 1772.90,954.78 1773.96,954.36 1774.50,954.46 1775.04,954.76 1775.60,955.28">
+        <request index="0"  response="1001000000000000000000" foes="1001000000000000000000" cont="1"/>
+        <request index="1"  response="0101111110001110000000" foes="0101111110001110000000" cont="0"/>
+        <request index="2"  response="0101111110001110000000" foes="0101111110001110000000" cont="0"/>
+        <request index="3"  response="0101111110001110000000" foes="0101111110001110000000" cont="0"/>
+        <request index="4"  response="0011111001101110000000" foes="0011111001101110000000" cont="1"/>
+        <request index="5"  response="0011111001101110000000" foes="0011111001101110000000" cont="1"/>
+        <request index="6"  response="0011000000000000000000" foes="0011000000000000000000" cont="1"/>
+        <request index="7"  response="1010100000000000110000" foes="1010100011100000111110" cont="0"/>
+        <request index="8"  response="1010100010000000110000" foes="1010100011100000111110" cont="0"/>
+        <request index="9"  response="0110011010000000110000" foes="0110011011100000111110" cont="1"/>
+        <request index="10" response="0110011000000000000000" foes="0110011000000000000000" cont="1"/>
+        <request index="11" response="0101011000001110110000" foes="0101011000001110110000" cont="0"/>
+        <request index="12" response="0101011000001110110000" foes="0101011000001110110000" cont="0"/>
+        <request index="13" response="1100111000001110001110" foes="1100111000001110001110" cont="1"/>
+        <request index="14" response="1100000000000000000000" foes="1100000000000000001110" cont="1"/>
+        <request index="15" response="1010000010011000000000" foes="1010000011111000111110" cont="0"/>
+        <request index="16" response="1010000010001000010000" foes="1010000011111000111110" cont="0"/>
+        <request index="17" response="1001000010000110110000" foes="1001000010000110111110" cont="1"/>
+        <request index="18" response="0000000000000000000000" foes="0000100001100001111111" cont="0"/>
+        <request index="19" response="0000000000000000000000" foes="0000011000011111110000" cont="0"/>
+        <request index="20" response="0000000000000000000000" foes="0000000111111000001110" cont="0"/>
+        <request index="21" response="0000000000000000000000" foes="0000111110000110000001" cont="0"/>
+    </junction>
+
+    <junction id=":htddj_gsndj_18_0" type="internal" x="1774.63" y="950.56" incLanes=":htddj_gsndj_0_0" intLanes=":htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_13_0 :htddj_gsndj_c0_0 :htddj_gsndj_c3_0"/>
+    <junction id=":htddj_gsndj_19_0" type="internal" x="1788.26" y="921.78" incLanes=":htddj_gsndj_4_0" intLanes=":htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_9_0 :htddj_gsndj_10_0 :htddj_gsndj_11_0 :htddj_gsndj_11_1 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_17_0 :htddj_gsndj_c0_0 :htddj_gsndj_c1_0"/>
+    <junction id=":htddj_gsndj_19_1" type="internal" x="1790.32" y="924.29" incLanes=":htddj_gsndj_4_1" intLanes=":htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_9_0 :htddj_gsndj_10_0 :htddj_gsndj_11_0 :htddj_gsndj_11_1 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_17_0 :htddj_gsndj_c0_0 :htddj_gsndj_c1_0"/>
+    <junction id=":htddj_gsndj_20_0" type="internal" x="1798.86" y="935.52" incLanes=":htddj_gsndj_6_0" intLanes=":htddj_gsndj_c0_0 :htddj_gsndj_c1_0"/>
+    <junction id=":htddj_gsndj_21_0" type="internal" x="1770.90" y="923.45" incLanes=":htddj_gsndj_9_0" intLanes=":htddj_gsndj_1_0 :htddj_gsndj_1_1 :htddj_gsndj_1_2 :htddj_gsndj_4_0 :htddj_gsndj_4_1 :htddj_gsndj_11_0 :htddj_gsndj_11_1 :htddj_gsndj_13_0 :htddj_gsndj_14_0 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_c1_0 :htddj_gsndj_c2_0"/>
+    <junction id=":htddj_gsndj_22_0" type="internal" x="1784.57" y="917.10" incLanes=":htddj_gsndj_10_0" intLanes=":htddj_gsndj_4_0 :htddj_gsndj_4_1 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_c1_0 :htddj_gsndj_c2_0"/>
+    <junction id=":htddj_gsndj_23_0" type="internal" x="1769.61" y="944.34" incLanes=":htddj_gsndj_13_0" intLanes=":htddj_gsndj_0_0 :htddj_gsndj_1_0 :htddj_gsndj_1_1 :htddj_gsndj_1_2 :htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_9_0 :htddj_gsndj_15_0 :htddj_gsndj_15_1 :htddj_gsndj_17_0 :htddj_gsndj_c2_0 :htddj_gsndj_c3_0"/>
+    <junction id=":htddj_gsndj_24_0" type="internal" x="1764.44" y="929.86" incLanes=":htddj_gsndj_14_0" intLanes=":htddj_gsndj_1_0 :htddj_gsndj_1_1 :htddj_gsndj_1_2 :htddj_gsndj_9_0 :htddj_gsndj_c2_0 :htddj_gsndj_c3_0"/>
+    <junction id=":htddj_gsndj_25_0" type="internal" x="1789.67" y="941.83" incLanes=":htddj_gsndj_17_0" intLanes=":htddj_gsndj_1_0 :htddj_gsndj_1_1 :htddj_gsndj_1_2 :htddj_gsndj_4_0 :htddj_gsndj_4_1 :htddj_gsndj_7_0 :htddj_gsndj_7_1 :htddj_gsndj_13_0 :htddj_gsndj_c0_0 :htddj_gsndj_c3_0"/>
+
+    <connection from="161701303#7.248" to="gsndj_s5" fromLane="1" toLane="1" via=":htddj_gsndj_10_0" tl="htddj_gsndj" linkIndex="11" dir="r" state="o"/>
+    <connection from="161701303#7.248" to="161701303#10" fromLane="2" toLane="2" via=":htddj_gsndj_11_0" tl="htddj_gsndj" linkIndex="12" dir="s" state="o"/>
+    <connection from="161701303#7.248" to="161701303#10" fromLane="3" toLane="3" via=":htddj_gsndj_11_1" tl="htddj_gsndj" linkIndex="13" dir="s" state="o"/>
+    <connection from="161701303#7.248" to="gsndj_n6" fromLane="4" toLane="3" via=":htddj_gsndj_13_0" tl="htddj_gsndj" linkIndex="14" dir="l" state="o"/>
+    <connection from="29257863#2" to="gsndj_n6" fromLane="1" toLane="1" via=":htddj_gsndj_0_0" tl="htddj_gsndj" linkIndex="0" dir="r" state="o"/>
+    <connection from="29257863#2" to="29257863#5" fromLane="1" toLane="1" via=":htddj_gsndj_1_0" tl="htddj_gsndj" linkIndex="1" dir="s" state="o"/>
+    <connection from="29257863#2" to="29257863#5" fromLane="2" toLane="2" via=":htddj_gsndj_1_1" tl="htddj_gsndj" linkIndex="2" dir="s" state="o"/>
+    <connection from="29257863#2" to="29257863#5" fromLane="3" toLane="3" via=":htddj_gsndj_1_2" tl="htddj_gsndj" linkIndex="3" dir="s" state="o"/>
+    <connection from="29257863#2" to="gsndj_s5" fromLane="4" toLane="2" via=":htddj_gsndj_4_0" tl="htddj_gsndj" linkIndex="4" dir="l" state="o"/>
+    <connection from="29257863#2" to="gsndj_s5" fromLane="5" toLane="3" via=":htddj_gsndj_4_1" tl="htddj_gsndj" linkIndex="5" dir="l" state="o"/>
+    <connection from="gsndj_n7" to="161701303#10" fromLane="1" toLane="1" via=":htddj_gsndj_6_0" tl="htddj_gsndj" linkIndex="6" dir="r" state="o"/>
+    <connection from="gsndj_n7" to="gsndj_n6" fromLane="2" toLane="2" via=":htddj_gsndj_7_0" tl="htddj_gsndj" linkIndex="8" dir="s" state="o"/>
+    <connection from="gsndj_n7" to="gsndj_n6" fromLane="3" toLane="3" via=":htddj_gsndj_7_1" tl="htddj_gsndj" linkIndex="9" dir="s" state="o"/>
+    <connection from="gsndj_n7" to="29257863#5" fromLane="4" toLane="3" via=":htddj_gsndj_9_0" tl="htddj_gsndj" linkIndex="10" dir="l" state="o"/>
+    <connection from="gsndj_s4" to="29257863#5" fromLane="1" toLane="1" via=":htddj_gsndj_14_0" tl="htddj_gsndj" linkIndex="15" dir="r" state="o"/>
+    <connection from="gsndj_s4" to="gsndj_s5" fromLane="2" toLane="1" via=":htddj_gsndj_15_0" tl="htddj_gsndj" linkIndex="16" dir="s" state="o"/>
+    <connection from="gsndj_s4" to="gsndj_s5" fromLane="3" toLane="2" via=":htddj_gsndj_15_1" tl="htddj_gsndj" linkIndex="17" dir="s" state="o"/>
+    <connection from="gsndj_s4" to="161701303#10" fromLane="4" toLane="4" via=":htddj_gsndj_17_0" tl="htddj_gsndj" linkIndex="18" dir="l" state="o"/>
+
+    <connection from=":htddj_gsndj_0" to="gsndj_n6" fromLane="0" toLane="1" via=":htddj_gsndj_18_0" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_18" to="gsndj_n6" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_1" to="29257863#5" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_1" to="29257863#5" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_1" to="29257863#5" fromLane="2" toLane="3" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_4" to="gsndj_s5" fromLane="0" toLane="2" via=":htddj_gsndj_19_0" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_19" to="gsndj_s5" fromLane="0" toLane="2" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_4" to="gsndj_s5" fromLane="1" toLane="3" via=":htddj_gsndj_19_1" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_19" to="gsndj_s5" fromLane="1" toLane="3" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_6" to="161701303#10" fromLane="0" toLane="1" via=":htddj_gsndj_20_0" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_20" to="161701303#10" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_7" to="gsndj_n6" fromLane="0" toLane="2" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_7" to="gsndj_n6" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_9" to="29257863#5" fromLane="0" toLane="3" via=":htddj_gsndj_21_0" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_21" to="29257863#5" fromLane="0" toLane="3" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_10" to="gsndj_s5" fromLane="0" toLane="1" via=":htddj_gsndj_22_0" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_22" to="gsndj_s5" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_11" to="161701303#10" fromLane="0" toLane="2" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_11" to="161701303#10" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_13" to="gsndj_n6" fromLane="0" toLane="3" via=":htddj_gsndj_23_0" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_23" to="gsndj_n6" fromLane="0" toLane="3" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_14" to="29257863#5" fromLane="0" toLane="1" via=":htddj_gsndj_24_0" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_24" to="29257863#5" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from=":htddj_gsndj_15" to="gsndj_s5" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_15" to="gsndj_s5" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_17" to="161701303#10" fromLane="0" toLane="4" via=":htddj_gsndj_25_0" dir="l" state="m"/>
+    <connection from=":htddj_gsndj_25" to="161701303#10" fromLane="0" toLane="4" dir="l" state="m"/>
+
+    <connection from=":ftddj_frj_w0" to="29257863#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="161701303#10" to=":ftddj_frj_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_c0" to=":htddj_gsndj_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_c1" to=":htddj_gsndj_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_c2" to=":htddj_gsndj_w2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_c3" to=":htddj_gsndj_w3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w0" to=":htddj_gsndj_c3" fromLane="0" toLane="0" tl="htddj_gsndj" linkIndex="22" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w0" to="gsndj_n6" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="29257863#2" to=":htddj_gsndj_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w1" to=":htddj_gsndj_c0" fromLane="0" toLane="0" tl="htddj_gsndj" linkIndex="19" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w1" to="161701303#10" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="gsndj_n7" to=":htddj_gsndj_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w2" to=":htddj_gsndj_c1" fromLane="0" toLane="0" tl="htddj_gsndj" linkIndex="20" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w2" to="gsndj_s5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="161701303#7.248" to=":htddj_gsndj_w2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w3" to=":htddj_gsndj_c2" fromLane="0" toLane="0" tl="htddj_gsndj" linkIndex="21" dir="s" state="M"/>
+    <connection from=":htddj_gsndj_w3" to="29257863#5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="gsndj_s4" to=":htddj_gsndj_w3" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>

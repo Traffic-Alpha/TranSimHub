@@ -1,0 +1,16 @@
+version: "3.0"
+name: decision_timing
+
+ground:
+  config: ../../sample_scenes/single_junction/single_junction.sumocfg
+
+simulation:
+  step_length: 1
+  end_time: 15
+  seed: 42
+
+modules:
+  traffic_light:
+    action_type: next_or_not
+    decision_interval: 5
+    yellow_time: 3

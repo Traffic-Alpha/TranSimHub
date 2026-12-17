@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tshub"
+dynamic = ["version"]
+description = "TranSimHub, a unified air-ground simulator for traffic control and decision making"
+readme = "README.md"
+license = "LicenseRef-TranSimHub-Research-1.0 AND Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Traffic-Alpha"}]
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6", "numpy", "eclipse-sumo>=1.27", "traci>=1.27", "sumolib>=1.27", "libsumo>=1.27", "pandas", "matplotlib", "Pillow>=12.1.1,<13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff", "pyright", "build", "sphinx", "sphinx_rtd_theme", "shapely>=2.1"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"tshub.scenario.events" = ["dimensions.json"]
+"tshub.sim.aircraft" = ["aircraft.png"]
+"tshub.scenario.osm.osm_types" = ["**/*.typ.xml"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tshub.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["tshub", "tshub.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+markers = [
+    "sumo: needs local simulation executables and a loopback connection",
+    "slow: extended validation",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "PLC0415", "TID252", "RUF100"]
+ignore = ["E741"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+include = ["tshub/tshub.py", "tshub/scenario/loader.py", "tshub/data/recording", "tshub/sim/clock.py", "tshub/sim/seeding.py", "tshub/sim/simulation.py"]

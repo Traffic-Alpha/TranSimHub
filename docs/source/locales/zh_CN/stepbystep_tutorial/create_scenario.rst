@@ -12,26 +12,27 @@ OSM 地图导出
 .. image:: ../../../_static/stepbystep_tutorial/create_scenario/osm_export.png
    :alt: osm_export
 
-此时我们会得到一个 ``*.osm`` 文件，我们将其重命名为 ``berlin.osm``，并保存在 `TSHub-berlin <https://github.com/Traffic-Alpha/TransSimHub/blob/main/examples/sumo_env/osm_berlin/berlin.osm>`_。
+此时我们会得到一个 ``*.osm`` 文件，我们将其重命名为 ``berlin.osm``，并保存在 `TSHub-berlin <https://github.com/Traffic-Alpha/TranSimHub/blob/main/examples/sample_scenes/osm_berlin/network/berlin.osm>`_。
 
 OSM 转换为 Net 和 Polygon
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-在获得了 ``berlin.osm`` 文件之后，我们可以使用 ``scenario_build`` 函数根据该文件生成 ``*.net.xml`` 和 ``*.poly.xml`` 文件，用于后续的仿真。
-以下是转换的核心代码，完整的例子可以在 `osm_build.py <https://github.com/Traffic-Alpha/TransSimHub/blob/main/examples/sumo_tools/osm_build.py>`_ 中找到：
+在获得了 ``berlin.osm`` 文件之后，我们可以使用 ``osm_to_sumo`` 函数根据该文件生成 ``*.net.xml`` 和 ``*.poly.xml`` 文件，用于后续的仿真。
+以下是转换的核心代码，完整的例子可以在 `osm_build.py <https://github.com/Traffic-Alpha/TranSimHub/blob/main/examples/scenario/osm/osm_build.py>`_ 中找到：
 
 .. code-block:: python
 
-   from tshub.sumo_tools.osm_build import scenario_build
+   from tshub.scenario.osm import osm_to_sumo
 
-   osm_file = "berlin.osm"
-   output_directory = "./"
-   scenario_build(
-       osm_file=osm_file,
-       output_directory=output_directory
-   )
+   files = osm_to_sumo("berlin.osm", output_directory="./")
+   print(files.net_file, files.poly_file)
 
-运行上述代码后，我们将分别得到 ``berlin.net.xml`` 和 ``berlin.poly.xml`` 文件（参见 `osm_berlin <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/sumo_env/osm_berlin/env/>`_）。这样就完成了 OSM 数据的转换。
+``osm_to_sumo`` 依次生成路网 ``berlin.net.xml`` 和地物 ``berlin.poly.xml`` (建筑带高度等标签)。
+
+``net_typemap`` / ``poly_typemap`` 选择保留哪些道路和地物 (例如 ``["net", "net_ground_only"]`` 去掉高架和快速路),
+``driving_side="left"`` 用于靠左行驶的城市, 说明见 ``tshub/scenario/osm/typemaps.py`` 和 ``build.py``。
+
+运行上述代码后，我们将分别得到 ``berlin.net.xml`` 和 ``berlin.poly.xml`` 文件（参见 `osm_berlin <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/sample_scenes/osm_berlin/network/>`_）。这样就完成了 OSM 数据的转换。
 我们可以使用 ``sumo-gui`` 进行可视化，如下图所示：
 
 .. image:: ../../../_static/stepbystep_tutorial/create_scenario/sumo_net.png
@@ -106,22 +107,24 @@ OSM 转换为 Net 和 Polygon
 
 在完成了路网的创建后，我们可以为该路网生成「探测器」和「信号灯输出」。有关这两部分内容的详细信息，请参考以下文档：
 
-- `TSHub-信号灯输出 <https://transsimhub.readthedocs.io/en/latest/locales/zh_CN/sumo_tools/tls_addition.html>`_
-- `TSHub-探测器生成 <https://transsimhub.readthedocs.io/en/latest/locales/zh_CN/sumo_tools/generate_detectors.html>`_
+- :doc:`TSHub-信号灯输出 <../sumo_tools/tls_addition>`
+- :doc:`TSHub-探测器生成 <../sumo_tools/detectors>`
 
-完整的脚本文件可以在 `TLS Additional Files <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/sumo_env/osm_berlin/script/>`_ 中找到。
+完整的脚本文件可以在 `TLS Additional Files <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/scenario/detectors/>`_ 中找到。
 
 创建车流
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-到目前为止，我们已经完成了静态路网的编辑。最后，我们需要在路网上生成车流。有关车辆生成的详细信息，请参考 `TSHub-生成车流 <https://transsimhub.readthedocs.io/en/latest/locales/zh_CN/sumo_tools/generate_routes.html>`_。
+到目前为止，我们已经完成了静态路网的编辑。最后，我们需要在路网上生成车流。有关车辆生成的详细信息，请参考 :doc:`TSHub-生成车流 <../sumo_tools/demand>`。
 在这里，我们只需要指定时间段、每个时间段每个边缘（edge）进入的车辆数量以及转向概率等参数。以下是部分生成车流的示例参数：
 
 .. code-block:: python
 
-   generate_route(
-       sumo_net=sumo_net,
-       interval=[5,5,5], 
+   from tshub.scenario.demand import build_routes
+
+   build_routes(
+       net_file=sumo_net,
+       intervals=[5, 5, 5],
        edge_flow_per_minute={
            '65040946#0': [8, 8, 8],
            '24242838#0': [8, 8, 8],
@@ -130,24 +133,24 @@ OSM 转换为 Net 和 Polygon
            '-1147648945#1': [10, 10, 13],
            '-1152723815': [10, 10, 7],
            '-1105574288#1': [10, 10, 9],
-           '-23755718#2': [10, 10, 7]
+           '-23755718#2': [10, 10, 7],
        },  # 每分钟每个边缘的车辆数量
-       edge_turndef={
-           '24242838#0__24242838#5': [0.7, 0.7, 0.8],
-           '24242838#5__1105574288#0': [0.9, 0.9, 0.9],
+       turn_ratios={
+           ('24242838#0', '24242838#5'): [0.7, 0.7, 0.8],
+           ('24242838#5', '1105574288#0'): [0.9, 0.9, 0.9],
        },
        veh_type={
-           'ego': {'color':'26, 188, 156', 'probability':0.3},
-           'background': {'color':'155, 89, 182', 'speed':15, 'probability':0.7},
+           'ego': {'color': '26, 188, 156', 'probability': 0.3},
+           'background': {'color': '155, 89, 182', 'maxSpeed': 15, 'probability': 0.7},
        },
-       output_trip=current_file_path('./testflow.trip.xml'),
-       output_turndef=current_file_path('./testflow.turndefs.xml'),
-       output_route=current_file_path('../env/berlin.rou.xml'),
+       output_trip=current_file_path('./_outputs/testflow.trip.xml'),
+       output_turndef=current_file_path('./_outputs/testflow.turndefs.xml'),
+       output_route=current_file_path('./_outputs/testflow.rou.xml'),
        interpolate_flow=False,
        interpolate_turndef=False,
    )
 
-完整的脚本文件可以在 `Berlin-generate_routes <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/sumo_env/osm_berlin/script/generate_routes.py>`_ 中找到。
+完整的脚本文件可以在 `Berlin-routes <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/scenario/demand/routes.py>`_ 中找到。
 至此我们完成了场景的创建，仿真界面如下所示：
 
 .. image:: ../../../_static/stepbystep_tutorial/create_scenario/create_scenario_flow.gif

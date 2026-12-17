@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="network/single_junction.net.xml"/>
+        <route-files value="routes/straight.rou.xml, routes/pedestrian.rou.xml"/>
+        <additional-files value="detectors/e1_internal.add.xml, detectors/e2.add.xml"/>
+    </input>
+</configuration>

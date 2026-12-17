@@ -1,0 +1,18 @@
+version: "3.0"
+name: osm_berlin
+
+ground:
+  config: berlin.sumocfg
+  network:
+    poly_file: network/berlin.poly.xml
+    osm_file: network/berlin.osm
+
+modules:
+  vehicle: true
+
+events:
+  - type: roadworks
+    lane: "-1105574288#1_0"
+    position: 120
+    begin: 10
+    duration: 30

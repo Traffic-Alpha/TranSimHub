@@ -1,0 +1,221 @@
+# TSHub 3.0 任务配置参考
+# 从仓库根目录运行下行命令，体验车辆、行人、信号灯、无人机、通信、事件与录制，无需 GPU。
+# 最小任务只保留 version、name、ground.config。路径从本 YAML 所在目录算起。
+# 各节可按需复制。下文以单路口为例，注明默认值与可选项。只在标明可空的字段中使用 null。
+# 查找顺序：场景 → 时间 → 地面模块与通信 → 飞行器 → 事件 → 录制。
+
+version: "3.0"                 # 必填。保留引号
+name: air_ground_reference     # 必填。自定义任务名
+ground:
+  config: sample_scenes/single_junction/pedestrians.sumocfg  # 必填。路网、背景车流、行人和检测器
+  network:                     # 静态拓扑，可在仿真前用 Scenario.load(...).network 查询
+    with_internal: false       # true 包含路口内部车道，动态 lane 和 edge 也使用同一范围
+    poly_file: null            # 可选的多边形 XML 路径，提供建筑轮廓
+    osm_file: null             # 可选的 OSM 文件路径，补充建筑层数。示例见 sample_scenes/osm_berlin
+
+simulation:
+  begin_time: 0                # 起始仿真秒，省略时沿用交通方案
+  end_time: 22                 # 结束时刻，单位秒，默认 3600，必须晚于 begin_time
+  step_length: 0.1             # 每步秒数，省略时沿用交通方案，按毫秒计时，建议至少 0.001
+  seed: 42                     # 整数 0..2147483647，省略时随机。后续 reset 派生新种子
+                               # 需要逐回合复现时每次都调用 reset(seed=42)
+
+# 各模块默认关闭。false 关闭，true 以默认参数开启，映射表示开启并覆盖所列字段。
+# lane 和 edge 只接受布尔值。模块的动作由任务代码在 step 时提交。
+modules:
+  lane: true                   # 动态车道状态，如车辆数和实时限速
+  edge: true                   # 动态路段状态，汇总所属车道
+
+  vehicle:
+    # lane（默认）接收 lane_change，0 保持、1 减速、2 左变道、3 右变道
+    # speed 接收 speed_action，0 加速、1 减速、2 匀速，可附 acceleration_rate（默认 2 m/s²）
+    # lane_continuous_speed 同时给 target_speed（m/s，-1 自动）和 lane_change（-1 自动、0 保持、1 左、2 右）
+    action_type: lane
+    controlled_ids: []         # 可直接控制的车辆 ID 列表，背景车依然可观测
+    controlled_vtypes: [ego]   # 也可按车辆类型 ID 授予控制权，[] 关闭类型匹配
+    highlight: false           # 在地面交通 GUI 中高亮受控车辆
+    reference_path_length: 50  # 受控车辆前方参考路径长度（m），0 关闭
+    reference_path_spacing: 2  # 参考点间距（m），必须大于 0
+    spawn:                     # 默认为 null。键是新车辆 ID，不能与背景车重名
+      cav:
+        route: [gsndj_s4, "161701303#10"]  # 必填，按行驶顺序给出相连的路段 ID
+        vtype: DEFAULT_VEHTYPE # 内置车型或路线文件中的 vType ID
+        depart: 0              # 出发时刻（秒）
+        depart_lane: best      # 出发车道，如 best 自动择优、random 随机或 "2" 指定编号
+        depart_pos: base       # 出发位置，如 base 起点、random 随机或 "20" 指定米数
+        depart_speed: "0"      # 初速（m/s），也可用 max 或 random
+        controlled: true       # true 直接授予控制权。false 时仍会检查上面的 ID 和类型
+    # 提交 Waypoints 时使用轨迹跟踪器，与上面的行为动作类型独立。
+    tracker: bicycle           # bicycle 自行车动力学，ideal 直接跟踪目标位姿
+    tracker_params:            # 默认 {}。以下为 bicycle 的默认参数，ideal 只接受 max_decel（轨迹结束后的减速度，默认 6 m/s²）
+      wheelbase_ratio: 0.58    # 轴距 / 车长
+      front_overhang_ratio: 0.18  # 前悬 / 车长
+      max_accel: 3             # 最大加速度（m/s²）
+      max_decel: 6             # 最大减速度幅值（m/s²）
+      max_steer: 0.6           # 前轮最大转角（rad）
+      max_steer_rate: 1        # 前轮最大转角速度（rad/s）
+      max_speed: 30            # 最高速度（m/s）
+      k_lateral: 2.5           # 横向误差增益（1/s）
+      k_soft: 1                # 低速转向软化项（m/s）
+      k_speed: 1.5             # 速度误差增益（1/s）
+      k_position: 0.5          # 纵向位置误差增益（1/s²）
+      substep: 0.02            # 模型积分步长（秒）
+
+  person:
+    controlled_ids: []         # 按行人 ID 选择受控行人
+    controlled_types: []       # 按行人类型 ID 选择受控行人
+    highlight: false           # 在 GUI 中高亮受控行人
+    spawn:                     # 默认 null。每个键是一名新行人的 ID
+      walker:
+        edges: [gsndj_n7, gsndj_s5]  # 必填。步行路段列表，只给起终点时自动寻路
+        ptype: DEFAULT_PEDTYPE # 内置行人类型或已定义的行人 vType ID
+        depart: 0              # 出发时刻（秒）
+        depart_pos: 0          # 起点路段上的位置（m）
+        arrival_pos: null      # 终点路段上的位置（m），null 走到路段末端
+        controlled: true       # 是否直接授予控制权
+
+  traffic_light:               # 开启后由任务控制信号灯。沿用原配时请关闭模块
+    ids: null                  # null 选择全部路口，也可给出非空列表 [htddj_gsndj]
+    # next_or_not（默认）0 保持、1 切换至下一绿灯相位
+    # choose_next_phase 按绿灯相位编号选择
+    # choose_next_phase_syn 选择相位，保持时也等待黄灯等长时间以同步多个路口
+    # adjust_cycle_duration 给出各绿灯时长的调整量（秒）
+    # set_phase_duration 直接指定当前绿灯时长（秒）
+    action_type: next_or_not
+    decision_interval: 5       # 决策间隔（秒）。前三种取 (0, 3600)，时长类可设 null 按相位或周期决策
+    yellow_time: 3             # 黄灯时长（秒）
+    min_green: 5               # 时长类动作的最短绿灯（秒）
+    init_green: 20             # 时长类动作的初始绿灯（秒）
+
+  v2x:
+    vehicles: controlled       # controlled 受控车，all 全部车辆，或指定 ID 列表 [cav]
+    rsu: traffic_light         # traffic_light 每个信号灯路口一个，null 关闭，或 {rsu_1: [x, y, z]}，z 可省
+    carrier_ghz: 5.9           # 载波频率（GHz）
+    bandwidth_hz: 10000000     # 信道带宽（Hz）
+    max_range: 1000            # 最大通信距离（m）
+    broadcast_rate_bps: 6000000  # 广播固定速率（bit/s）
+    min_snr_db: 0              # 允许单播的最低瞬时信噪比（dB）
+    max_spectral_efficiency: 5.5  # 单播频谱效率上限（bit/s/Hz）
+    shadowing: true            # 是否模拟阴影衰落
+    radio:                     # 默认 null。可只覆盖某类节点的某一个字段
+      vehicle:
+        tx_power_dbm: 23       # 发射功率（dBm）
+        antenna_gain_dbi: 3    # 天线增益（dBi）
+        noise_figure_db: 9     # 接收机噪声系数（dB）
+        antenna_height: 1.5    # 天线相对于节点的高度（m）
+      rsu: {tx_power_dbm: 23, antenna_gain_dbi: 8, noise_figure_db: 5, antenna_height: 10}
+      aircraft: {tx_power_dbm: 23, antenna_gain_dbi: 3, noise_figure_db: 9, antenna_height: 0}
+    a2g:                       # 空地链路参数。默认 null，使用下列城市环境参数
+      a: 9.61                  # 视距概率模型的环境系数
+      b: 0.16                  # 视距概率随仰角变化的系数
+      eta_los_db: 1            # 视距附加损耗（dB）
+      eta_nlos_db: 20          # 非视距附加损耗（dB）
+
+# 每个键对应一架飞行器。省略 aircraft 或写 {} 表示不添加飞行器。
+aircraft:
+  uav_1:
+    position: [1720, 972, 48]  # 必填。世界坐标 [x, y, z]，单位 m，Z 向上
+    yaw: 0                     # 偏航角（rad），从 +X 逆时针算起
+    aircraft_type: drone       # 默认目录中的模型键，drone 四旋翼、cargo_hex 载货六旋翼、evtol 电动垂直起降飞行器
+    color: [255, 0, 0]         # GUI 覆盖区域颜色，[R, G, B] 分量为 0..255
+    camera_fov_deg: 90         # 垂直俯视时用于估算覆盖半径的视场角，取 (0, 180) 度。成像另见 sensors
+    # Compass(speed, index) 使用下列方向表。速度、航点和轨迹指令不依赖此表。
+    # stationary 只有索引 0 悬停
+    # horizontal_movement（默认）索引 0..7，从 +X 起每次逆时针转 45°
+    # vertical_movement 索引 0 悬停、1 上升、2 下降
+    # combined_movement 索引 0..39，方位序号 × 5 + 仰角序号，仰角依次为 -90、-45、0、45、90°
+    action_type: horizontal_movement
+    dynamics: multirotor       # multirotor 多旋翼含惯性与风。kinematic 理想运动学，直接跟随指令
+    # dynamics_params 默认 null。使用 kinematic 时只保留以下六项，或省略整段
+    # dynamics_params:
+    #   max_speed: 15
+    #   max_climb_rate: 5
+    #   max_descent_rate: 5
+    #   max_yaw_rate: 3.14
+    #   min_altitude: 0
+    #   substep: 0.02
+    dynamics_params:
+      max_speed: 15            # 水平速度上限（m/s）
+      max_climb_rate: 4        # 爬升速度上限（m/s）
+      max_descent_rate: 3      # 下降速度上限（m/s）
+      max_yaw_rate: 1.5707963267948966  # 偏航角速度上限（rad/s），默认 90°/s
+      min_altitude: 0          # 高度下限（m）
+      substep: 0.02            # 动力学积分步长（秒）
+      max_tilt: 0.5235987755982988  # 最大倾角（rad），取 (0, π/2)，默认 30°
+      tau_att: 0.15            # 姿态响应时间常数（秒）
+      max_vertical_accel: 4    # 最大竖直加速度（m/s²）
+      drag: 0.15               # 线性阻力系数（1/s）
+      k_pos: 1                 # 位置反馈增益（1/s）
+      k_vel: 2                 # 水平速度比例增益（1/s）
+      k_vel_i: 0.4             # 水平速度积分增益（1/s²）
+      k_vz: 2                  # 竖直速度增益（1/s）
+      k_yaw: 2                 # 偏航角增益（1/s）
+      brake_ratio: 0.5         # 规划制动时采用的最大水平加速度比例，取 (0, 1]
+      wind: [0, 0, 0]          # 恒定风速 [x, y, z]（m/s），当前仅水平分量生效
+      gust_std: 0              # 阵风标准差（m/s），0 关闭
+      gust_tau: 2              # 阵风相关时间（秒）
+      # seed: 42               # 可选固定阵风种子，省略时由回合种子与飞行器 ID 派生
+    energy_params:             # 默认 null。以下为旋翼推进功率模型的默认参数
+      blade_power: 79.86       # 悬停叶型功率（W）
+      induced_power: 88.63     # 悬停诱导功率（W）
+      tip_speed: 120           # 桨尖速度（m/s）
+      induced_velocity: 4.03   # 悬停平均诱导速度（m/s）
+      fuselage_drag_ratio: 0.6 # 机身阻力比
+      air_density: 1.225       # 空气密度（kg/m³）
+      rotor_solidity: 0.05     # 旋翼实度
+      rotor_area: 0.503        # 旋翼盘面积（m²）
+      weight: 20               # 重量（N）
+
+# 事件按绝对仿真秒触发。省略或写 [] 表示无事件。
+# 每一项选择一种 type。下方实际启用一次车辆故障，其余写法用于替换示例。
+events:
+  - type: breakdown            # breakdown 车辆故障。相同定位字段还可用于下面几种事件
+    lane: gsndj_s4_2           # 车道 ID，包含车道编号
+    position: 120              # 从车道起点量起的位置（m），给事件车辆留足驶入空间
+    begin: 10                  # 开始时刻（秒），默认 0
+    duration: 10               # 持续时间（秒），默认 30，必须为正
+    seed: 0                    # 事件布局的随机种子
+  # roadworks 道路施工，temporary_stop 路边临停后驶离，emergency_vehicle 紧急车辆通过
+  # - {type: roadworks, lane: gsndj_s4_2, position: 120, begin: 5, duration: 10}
+  # - {type: temporary_stop, lane: gsndj_s4_1, position: 120, begin: 5, duration: 4}
+  # - {type: emergency_vehicle, lane: gsndj_s4_2, position: 75, begin: 5}
+  # jaywalk 行人违规过街。使用人行横道 ID 替换 lane、position
+  # - {type: jaywalk, crossing: ":htddj_gsndj_c0", begin: 5, seed: 0}
+  # accident 单车道追尾，major_accident 从指定车道起占用两条相邻可行驶车道
+  # - type: accident
+  #   lane: gsndj_s4_2
+  #   position: 120
+  #   begin: 1
+  #   duration: 20
+  #   mode: lead_brake         # lead_brake 前车制动，rear_accelerate 后车加速
+  #   # 三种速度均取 (0, 20] m/s
+  #   lead_speed: 11           # 前车初速（m/s），后车加速模式默认 8
+  #   rear_speed: 11           # 后车初速（m/s），默认同前车，后车加速模式默认 6
+  #   rear_target_speed: 11    # 后车目标速度（m/s），默认同后车初速，加速模式默认 15 且需大于两车初速
+  #   gap: 5                   # 两车初始间距（m），后车加速模式默认 27
+  #   approach: 44             # 前车接近停车点的距离（m）
+  #   response: none           # none 无救援，police 警车，medical 医疗，full 二者同时
+  #   response_delay: 8        # 救援延迟（秒），启用救援时必须小于 duration
+
+# 省略 record 关闭录制。每次 reset 新建一个 episode_000001、episode_000002 等回合目录。
+record:
+  output: _outputs/config_reference  # 开启录制时必填。相对本文件的输出目录
+  metadata:                    # 默认 {}。自定义可序列化信息，随回合保存到 manifest.json
+    source: example
+    task: air_ground_observation
+
+# 以下选项通过 Python 传入，不能作为 YAML 键。上面的任务无需设置它们。
+# TSHub(..., recorder=False) 可临时关闭录制。events=[] 临时关闭事件。
+# V2XConfig.periodic 指定周期消息回调，AircraftConfig.custom_update_cover_radius 指定自定义覆盖半径函数。
+#
+# TSHub(..., sumo=SumoConfig(...)) 选择地面进程。下列为各参数的默认值和含义。
+# gui=False 关闭界面，libsumo=False 使用独立进程。libsumo=True 仅支持单实例、无 GUI、单客户端。
+# remote_port=None 自动选端口，num_clients=1 客户端数。进程内模式不指定端口。
+# max_depart_delay=100000 允许的出发延迟秒数，time_to_teleport=-1 关闭拥堵瞬移。
+# waiting_time_memory=10000 等待时间统计窗口（秒），lanechange_duration=3.0 连续换道时间（秒）。
+# 设为 0 则瞬时换道，None 沿用 sumocfg 中的时长。视频回放使用录制时的轨迹。
+# warnings=False 关闭警告，check_junction_collisions=False 关闭路口内部碰撞检查。
+# collision_action=None 使用引擎默认，teleport 转移车辆，warn 警告，none 不处理，remove 移除。
+# outputs=SumoOutputs(...) 控制统计导出，各文件路径默认 None。tripinfo 行程，collisions 碰撞，
+# statistic 全局统计，summary 每步汇总，queue 排队，fcd 轨迹。tripinfo_unfinished=True 包括未完成行程。
+# additional_files=None 可换成附加文件路径列表，追加到原有检测器定义。

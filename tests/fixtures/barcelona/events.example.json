@@ -1,0 +1,12 @@
+{
+  "events": [
+    {"type": "accident", "lane": "arago_1_in_2", "position": 158, "begin": 6, "duration": 13, "mode": "lead_brake", "lead_speed": 11, "rear_speed": 11},
+    {"type": "major_accident", "lane": "arago_1_in_2", "position": 160, "begin": 23, "duration": 16, "mode": "lead_brake", "response": "full", "response_delay": 8},
+    {"type": "accident", "lane": "arago_1_in_2", "position": 158, "begin": 55, "duration": 13, "mode": "rear_accelerate", "lead_speed": 8, "rear_speed": 6, "rear_target_speed": 15},
+    {"type": "breakdown", "lane": "arago_1_in_2", "position": 152, "begin": 40, "duration": 10},
+    {"type": "roadworks", "lane": "arago_1_in_2", "position": 145, "begin": 70, "duration": 10},
+    {"type": "temporary_stop", "lane": "arago_1_in_1", "position": 153, "begin": 80, "duration": 4},
+    {"type": "jaywalk", "crossing": ":INT1_c0", "begin": 120, "seed": 5},
+    {"type": "emergency_vehicle", "lane": "arago_1_in_3", "position": 75, "begin": 140}
+  ]
+}

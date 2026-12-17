@@ -1,3 +1,71 @@
+TranSimHub Research License 1.0
+================================
+
+1. Scope and prior releases
+
+This license covers new TranSimHub code and documentation that the relevant
+copyright holders make available under these terms, starting with the revision
+that first includes this license. Each holder grants only the rights they
+control. The terms apply to covered material in source and compiled forms.
+
+Material previously released under the Apache License 2.0 retains its
+original license. This includes previously released rendering code.
+Nothing here limits any rights already granted under that license. The full
+Apache License 2.0 follows below for that material.
+
+Third-party components, dependencies, datasets, maps, models and other assets
+remain subject to their respective terms. This license grants no rights in the
+separately distributed TSHub Towns or TSHub Assets datasets.
+
+2. Free noncommercial academic use
+
+Subject to sections 3 and 4, the copyright holders grant a worldwide,
+nonexclusive, royalty-free license to use, copy and modify the covered material
+for noncommercial academic research, teaching, study and reproduction of
+research results. You may publish your findings. You may share covered source
+code and modifications for these purposes if you include this license, preserve
+applicable copyright and attribution notices, and clearly mark modified files.
+Recipients receive the same rights directly from the copyright holders.
+
+3. Commercial use
+
+Commercial use of covered material requires a separate written commercial
+license before use. This includes internal research or evaluation for a
+commercial product, development or operation of a commercial product or
+service, paid consulting, and provision of simulations or data for a client.
+This applies even if the software itself is never sold or distributed.
+Ordinary academic salaries, tuition and research grants alone do not make
+academic work commercial. Work performed to deliver a product or service to
+a commercial client requires a commercial license.
+
+4. Rendering
+
+Using covered TranSimHub Pro rendering code to generate rendered images, video or
+simulated sensor imagery requires a separate paid written rendering license,
+including for academic use. The free grant in section 2 permits importing
+modules and using interfaces for non-rendering simulation and recording.
+Section 1 continues to apply to previously licensed rendering code.
+
+5. Licensing requests and reserved rights
+
+For commercial or rendering licenses, contact the Traffic-Alpha maintainers
+through https://github.com/Traffic-Alpha/TranSimHub/issues to arrange a private
+discussion. An inquiry alone does not grant permission. Other uses require
+prior written permission from the relevant rights holders. All rights not
+expressly granted are reserved, subject to applicable law.
+
+6. Disclaimer
+
+To the extent permitted by law, the covered material is provided as is,
+without warranties of any kind, including merchantability, fitness for a
+particular purpose and noninfringement. To the extent permitted by law, the
+copyright holders are not liable for losses arising from use of the material.
+
+End of TranSimHub Research License 1.0
+
+Apache License 2.0 for previously licensed material
+===================================================
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

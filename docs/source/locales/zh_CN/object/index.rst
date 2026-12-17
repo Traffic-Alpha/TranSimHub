@@ -1,4 +1,4 @@
-TransSimHub Objects
+TranSimHub Objects
 =======================
 
 .. toctree:: 

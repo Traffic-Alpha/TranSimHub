@@ -1,0 +1,8 @@
+version: "3.0"
+name: single_junction
+
+ground:
+  config: single_junction.sumocfg
+
+modules:
+  vehicle: true

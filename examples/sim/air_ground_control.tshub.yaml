@@ -1,0 +1,24 @@
+version: "3.0"
+name: air_ground_control
+
+ground:
+  config: ../sample_scenes/single_junction/single_junction.sumocfg
+
+simulation:
+  step_length: 1
+  end_time: 600
+  seed: 42
+
+modules:
+  vehicle:
+    action_type: lane
+  traffic_light:
+    ids: [htddj_gsndj]
+    action_type: next_or_not
+    decision_interval: 5
+
+aircraft:
+  a1:
+    position: [1500, 1110, 100]
+  a2:
+    position: [1900, 800, 100]

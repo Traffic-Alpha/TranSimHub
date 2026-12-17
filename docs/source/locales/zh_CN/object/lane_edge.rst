@@ -4,30 +4,27 @@
 Lane（车道）与 Edge（路段）模块提供 **全路网** 的交通状态，是中观视图的数据来源。
 它们回答的是「哪里在堵」，而不是「每一辆车在做什么」，因此不需要精确到车辆。
 关于使用的例子详细见
-`TransSimHub Lane Example <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/lane>`_
-与 `TransSimHub Edge Example <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/edge>`_。
+`TranSimHub Road Example <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/sim/road>`_。
 
 .. note::
 
    注意区分两个都叫 lane 的东西：
 
-   - ``obs['lane_shape']`` 是车道的 **静态几何**\ （多边形形状），来自 :doc:`../object/index` 中的 map；
-   - ``obs['lane_state']`` 是车道的 **动态交通状态**\ （速度、占有率、排队），来自这里。
+   - ``monitoring.network.lanes`` 是车道的 **静态几何**\ （多边形形状），与场景共享，按需读取一次；
+   - ``obs['lane']`` 是车道的 **动态交通状态**\ （当前限速、速度、占有率、排队），来自这里。
 
-   两者用 ``lane_id`` 关联。中观大屏就是把后者的拥堵指数涂到前者的多边形上。
+   两者用 ``lane_id`` 关联。
 
 
 状态定义
 ~~~~~~~~~~~~~
 
-车道（ ``obs['lane_state']`` ）与路段（ ``obs['edge_state']`` ）的字段基本一致：
+车道（ ``obs['lane']`` ）与路段（ ``obs['edge']`` ）使用同一个 ``RoadState``，用 ``kind`` 区分。
+这里只有每一步变化的 **动态** 状态；长度、限速、路段包含哪些车道、上下游关系等 **静态** 信息在
+``monitoring.network`` 中（ ``network.edges[edge_id]`` / ``network.lanes[lane_id]`` ），用相同的 id 查询：
 
 - **id** (str): 车道 / 路段的唯一 ID
-- **edge_id** (str, 仅车道): 车道所属路段的 ID
-- **lane_ids** (List[str], 仅路段): 路段包含的车道 ID，用于向车道级下钻
-- **length** (float): 长度，单位是米（m）
-- **max_speed** (float): 限速，单位是 m/s。路段的限速由其车道推出（ ``traci.edge`` 没有 ``getMaxSpeed`` ）
-- **street_name** (str, 仅路段): 街道名，只有 OSM 路网才有
+- **kind** (str): ``'lane'`` 或 ``'edge'``
 - **mean_speed** (float): 最近一步的平均速度（m/s）。空车道时 SUMO 返回的就是限速本身
 - **occupancy** (float): 最近一步的占有率（0~1）
 - **halting_number** (int): 最近一步的停车数（速度小于 0.1 m/s 的车辆数）
@@ -39,9 +36,9 @@ Lane（车道）与 Edge（路段）模块提供 **全路网** 的交通状态�
 两个粒度的分工
 ~~~~~~~~~~~~~~~~~~~
 
-- **路段级**\ （ ``edge_state`` ）由 SUMO 自己聚合，数量少（一个三路口场景是 20 个路段
-  对 60 条车道），用来驱动路网着色；
-- **车道级**\ （ ``lane_state`` ）数量大，在点开某个路段看明细时才需要。它能看到路段级
+- **路段级**\ （ ``obs['edge']`` ）由 SUMO 自己聚合，数量少（一个三路口场景是 20 个路段
+  对 60 条车道），适合做全局的拥堵统计；
+- **车道级**\ （ ``obs['lane']`` ）数量大，在点开某个路段看明细时才需要。它能看到路段级
   看不到的差异 —— 例如某个路段整体拥堵指数是 0.16，下钻后是 ``1.00 | 0.00 | 0.03``，
   即一条车道完全畅通、另两条堵死。
 
@@ -51,34 +48,33 @@ Lane（车道）与 Edge（路段）模块提供 **全路网** 的交通状态�
 开销
 ~~~~~~~~~~~~~
 
-车道与路段的集合在仿真过程中是不变的，因此两个 builder 都在创建时一次性完成订阅，
+车道与路段的集合在仿真过程中是不变的，因此两个模块都在 reset 时一次性完成订阅，
 之后每一步只需要一次 ``getAllSubscriptionResults`` 就能拿到全网数据。
-开销是 O(车道数)，**与车辆数无关** —— 这正是中观视图能在大路网上跑得动的原因。
+开销是 O(车道数)，**与车辆数无关** —— 因此在大路网上也可以每一步都打开。
 
-默认跳过路口内部（以 ``:`` 开头）的车道与路段，需要时传 ``with_internal=True``。
+默认跳过路口内部（以 ``:`` 开头）的车道与路段，需要时在任务 YAML 中开启 ``ground.network.with_internal``。
 
 
 使用例子
 ~~~~~~~~~~~~~
 
-在 ``TshubEnvironment`` 中打开对应的开关即可：
+在 ``TSHub`` 中传入对应的模块即可：
 
 .. code-block:: python
 
-    from tshub.tshub_env.tshub_env import TshubEnvironment
+    from tshub import TSHub
 
-    tshub_env = TshubEnvironment(
-        sumo_cfg=sumo_cfg,
-        net_file=net_file,
-        is_map_builder_initialized=True,   # obs['lane_shape'], 路网几何
-        is_lane_builder_initialized=True,  # obs['lane_state'], 车道级交通状态
-        is_edge_builder_initialized=True,  # obs['edge_state'], 路段级交通状态
+    monitoring = TSHub(
+        scenario="examples/sample_scenes/single_junction/scene.tshub.yaml", end_time=600,
+        lane=True,                # obs['lane'], 车道级交通状态
+        edge=True,                # obs['edge'], 路段级交通状态
     )
 
-    obs = tshub_env.reset()
-    while not done:
-        obs, _, _, done = tshub_env.step(actions={})
+    obs, info = monitoring.reset()
+    while not info["done"]:
+        obs, info = monitoring.step({})
         # 最堵的三个路段
-        worst = sorted(obs['edge_state'].items(), key=lambda kv: kv[1]['speed_relative'])[:3]
-
-把这些数据推给 :doc:`../dashboard/index` 就得到实时的中观交通大屏。
+        worst = sorted(obs['edge'].items(), key=lambda kv: kv[1]['speed_relative'])[:3]
+        for edge_id, state in worst:
+            lane_ids = monitoring.network.edges[edge_id].lane_ids  # 静态: 路段包含的车道
+    monitoring.close()

@@ -1,0 +1,35 @@
+name: TSHub checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check tshub tests examples
+      - run: ruff format --check tshub tests examples
+      - run: pyright
+      - name: Run simulation and offline tests
+        run: |
+          python -m coverage run --source=tshub -m pytest
+          python -m coverage report --include="tshub/sim/*,tshub/tshub.py" --fail-under=90
+      - run: sphinx-build -W -b html docs/source docs/build/html
+      - run: python -m build
+      - name: Verify the wheel with an external scenario
+        run: |
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -c 'import sys; from tshub import Scenario; assert Scenario.load(sys.argv[1]).network.lanes' "$GITHUB_WORKSPACE/examples/sample_scenes/single_junction/scene.tshub.yaml"

@@ -1,0 +1,15 @@
+version: "3.0"
+name: single_junction
+
+ground:
+  config: single_junction.sumocfg
+
+modules:
+  vehicle: true
+
+events:
+  - type: breakdown
+    lane: gsndj_s4_2
+    position: 120
+    begin: 10
+    duration: 20

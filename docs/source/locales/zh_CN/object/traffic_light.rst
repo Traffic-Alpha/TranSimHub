@@ -2,7 +2,7 @@
 ===========================
 
 Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口的信号灯，用于交通控制。
-关于「信号灯」的代码例子 `TransSimHub Traffic Light Example <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/traffic_light>`_。
+关于「信号灯」的代码例子 `TranSimHub Traffic Light Example <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/sim/traffic_light>`_。
 下面介绍 Traffic Light 的状态（ `state`）， 动作类型（ `action type`）和使用例子:
 
 信号灯状态定义
@@ -10,7 +10,8 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
 
 - **信号灯 ID 列表 tls_ids** (List[str])：场景中信号灯 ID 列表，每个信号灯拥有唯一 ID，用于区分不同的信号灯
 - **动作类型 action_type** (str)：信号灯支持的动作类型，目前支持 `choose_next_phase`  和 `next_or_not`
-- **动作间隔 delta_time** (int)：信号灯执行相邻动作的时间间隔，即每 delta_time 信号灯做一次动作
+- **决策间隔 decision_interval** (float)：两次动作之间的绿灯时间（秒），环境参数为 `tls_decision_interval`
+- **黄灯时间 yellow_time** (float)：切换相位时的黄灯时间（秒），环境参数为 `tls_yellow_time`
 - **所有信号灯 traffic_lights** (dict())：用于存储场景中的所有交通信号灯
 - **当前相位 ID this_phase_index** (int): 观测时信号灯的相位 ID
 - **当前相位 this_phase** (List[bool]): 观测时信号灯的相位，转换为对应控制的 `movement`
@@ -19,7 +20,7 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
 - **进口和出口对应关系 fromEdge_toEdge** Dict[str, List[str]]: 信号灯控制的路口处，入口 Edge 和出口 Edge 之间的对应关系
 - **通行方向 movement_directions** (Dict[str, str])：交通路口中每一个 movement 的方向
 - **车道数 movement_lane_numbers** (List[int])：交通路口中每个通行方向包含的车道数
-- **运动方向ID movement_ids** (List[str])：存储每个 movement ID，格式是来自那条路去那条路 (fromEdge, toEdge)
+- **运动方向ID movement_ids** (List[str])：每个 movement 的 ID（按字母排序），格式为 ``进口路段--方向``（如 ``E0--s``），与 ``signal_control.network.tls[id].movement_ids`` 相同
 - **相位 phase2movements** (Dict[int, List[str]])：记录每个相位控制的通行方向组合
 - **可否执行动作 can_perform_action** (bool)：当前是否可以执行信号灯相位的切换，相位在切换时需要满足最短执行时间
 
@@ -30,7 +31,7 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
 - **上次观测平均速度 last_step_mean_speed** (List[float])：上一次观测中，经过探测器的车的平均速度，-1 表示没有车
 - **排队车数量 jam_length_vehicle** (List[float])：当前观测中，排队车的数量
 - **排队车长度 jam_length_meters** (List[float])：排队车的长度
-- **平均占有率 last_step_occupancy** (List[float])：车道的平均占有率
+- **平均占有率 last_step_occupancy** (List[float])：车道的平均占有率（0~1，与 lane / edge 的 occupancy 相同）
 
 
 动作定义
@@ -57,15 +58,15 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
     * - Action (int)
       - 保持当前相位或切换到下一个相位
     * -
-      - `0` 切换到下一个相位
+      - `1` 切换到下一个相位
     * -
-      - `1` 保持当前相位
+      - `0` 保持当前相位
   
 
 信号灯控制例子
 ~~~~~~~~~~~~~~~~~~~~~
 
-下面具体看一个信号灯的控制的例子（完整代码见 `TransSimHub Traffic Light Control <https://github.com/Traffic-Alpha/TransSimHub/tree/main/examples/traffic_light/traffic_light_action>`_）。
+下面具体看一个信号灯的控制的例子（完整代码见 `TranSimHub Traffic Light Control <https://github.com/Traffic-Alpha/TranSimHub/tree/main/examples/sim/traffic_light/actions>`_）。
 下面是我们要控制的信号灯，共包含 4 个绿灯相位：
 
 .. image:: ../../../_static/object/single_junction.png
@@ -73,24 +74,19 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
    :align: center
 
 
-接着我们在场景中初始化信号灯。
-我们需要传入要控制的信号灯的 ID，控制的动作类型，和 `traci` 的连接：
+接着我们创建环境并开启信号灯模块。
+需要传入要控制的信号灯的 ID 与控制的动作类型：
 
 .. code-block:: python
 
-    from tshub.traffic_light.traffic_light_builder import TrafficLightBuilder
+    from tshub import TrafficLightConfig, TSHub
 
-    scene_traffic_lights = TrafficLightBuilder(
-      sumo=conn, 
-      tls_ids=['htddj_gsndj'], 
-      action_type='choose_next_phase'
+    signal_control = TSHub(
+        scenario="examples/sample_scenes/single_junction/scene.tshub.yaml", end_time=600,
+        traffic_light=TrafficLightConfig(ids=['htddj_gsndj'], action_type='choose_next_phase'),
     )
-
-接着我们通过 `tls_infos` 来得到 `traffic light` 的属性：
-
-.. code-block:: python
-
-  tls_infos = scene_traffic_lights.get_objects_infos()
+    obs, info = signal_control.reset()
+    tls_infos = obs['traffic_light']
 
 返回的属性如下所示，可以看到包含每一个信号灯的「静态信息」和「动态信息」。
 「静态信息」包含信号灯本身的结构信息，例如 `movement_directions`、 `movement_lane_numbers` 和 `phase2movements` 等。
@@ -102,7 +98,8 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
     "htddj_gsndj": {
         "id": "htddj_gsndj",
         "action_type": "choose_next_phase",
-        "delta_time": 5,
+        "decision_interval": 5,
+        "yellow_time": 3,
         "last_step_vehicle_id_list": [
           [
             "-E5__0__background.0",
@@ -366,13 +363,17 @@ Traffic Signal Lights（信号灯）可以用于在 `SUMO` 中仿真交通路口
 
 这里我们设置的动作类型是 `choose_next_phase`，也就是选择下一个相位。
 于是我们的动作就是制定下一个相位的 ID 什么。
-下面是控制的例子，我们传入 ‵phase index`：
+下面是控制的例子，我们传入 ``phase index``。
+信号灯只有在 ``info['ready']['traffic_light']`` 中（即 ``can_perform_action`` 为 True）时才会执行动作；不在其中的信号灯的动作不会执行，它们的 ID 记录在 ``info['rejected']['traffic_light']`` 中（车辆、行人等模块相同）。``TrafficLightConfig(ids=None)``（或 ``traffic_light=True``）控制路网中全部信号灯：
 
 .. code-block:: python
 
-  scene_traffic_lights.control_objects({'htddj_gsndj':action_index})
+    while not info["done"]:
+        actions = {'traffic_light': {tls_id: action_index for tls_id in info['ready']['traffic_light']}}
+        obs, info = signal_control.step(actions)
+    signal_control.close()
 
-如果我们将 `if_sumo_visualization` 设置为 `True`，可以看到仿真画面。
+将 ``SumoConfig(gui=True)`` 可以打开 sumo-gui 查看仿真画面（仅用于调试）。
 
 .. image:: ../../../_static/object/traffic_light_example.gif
    :alt: traffic_light_sumo_example

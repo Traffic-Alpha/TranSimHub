@@ -1,44 +1,83 @@
-<!--
- * @Author: WANG Maonan
- * @Date: 2023-08-23 10:57:30
- * @Description: TransSimHub README
- * @LastEditTime: 2026-06-01 00:14:00
--->
-# TransSimHub
+# TranSimHub 3.0
 
-TransSimHub is a lightweight Python library for simulating and controlling transportation systems.
+TranSimHub runs ground traffic, signal controllers, aircraft and V2X communication on a shared simulation clock. Define tasks in YAML, run a policy in Python, and record decisions for offline analysis.
 
-Get started at
-[English Docs](https://transsimhub.readthedocs.io/en/latest/) |
-[中文文档](https://transsimhub.readthedocs.io/en/latest/locales/zh_CN/index.html)
+[Examples](examples/README.md) · [中文使用指南](docs/source/interactions.rst) · [Task configuration](examples/config_reference.tshub.yaml)
+
+**TranSimHub Pro** adds 3D rendering. [Contact Traffic-Alpha](https://github.com/Traffic-Alpha/TranSimHub/issues) for evaluation access or commercial licensing.
+
+## License
+
+The [TranSimHub Research License 1.0](LICENSE) permits free noncommercial academic research and teaching with newly licensed code. Commercial use of that code requires written permission. Previously released Apache 2.0 material retains its original permissions. Third-party components retain their own terms.
 
 ## Installation
 
-TransSimHub requires Python ≥ 3.9 and [SUMO](https://www.eclipse.dev/sumo/). Install the package (editable, with all optional extras) from the project root:
+Use Python 3.12. From the repository root, install the library and SUMO.
 
-```shell
-pip install -e ".[all]"
+```sh
+python -m pip install -e .
 ```
 
-The available extras are `rl`, `3D`, `scene`, and `doc`; use `all` to install everything, or pick the subset you need (e.g. `pip install -e ".[rl]"`).
+The [sample scenes](examples/sample_scenes/README.md) include the networks and routes for a single junction and a Berlin district. Run the examples from the repository root.
 
-## Test
+## Run a task from one YAML file
 
-1. **Run the Tests:** You can use Python's unittest discovery mode to automatically find and run tests. From the root directory of your project, run:
+Each task selects its own traffic demand through `ground.config`. Paths are relative to the file that declares them. A [task file](examples/sim/traffic_light/decision_timing.tshub.yaml) can also set timing, modules, aircraft, events and recording.
 
-```shell
-python -m unittest discover -s test
+```python
+from tshub import TSHub
+
+with TSHub("examples/sim/traffic_light/decision_timing.tshub.yaml") as control:
+    obs, info = control.reset()
+    while not info["done"]:
+        obs, info = control.step()
 ```
 
-The `-s test` option tells unittest to start discovery in the `test` directory. Python will automatically find files named like `test*.py` and execute the test cases defined within them.
+## Record an air-ground task
 
-2. **Review the Test Results:**
-- An `OK` output indicates all tests passed, confirming the `tshub` package is installed correctly and its version is greater than 1.
-- A `FAIL` or `ERROR` output indicates some tests did not pass. Review the output details to understand what went wrong.
+```python
+from tshub import AircraftConfig, Recorder, Scenario, TSHub
+from tshub.data import EpisodeReader
+
+scenario = Scenario.load("examples/sample_scenes/single_junction/scene.tshub.yaml")
+recorder = Recorder("outputs", metadata={"source": "example"})
+with TSHub(
+    scenario, traffic_light=True, lane=True,
+    aircraft={"observer": AircraftConfig(position=(100, 100, 60))},
+    recorder=recorder, end_time=30,
+) as signal_control:
+    state, info = signal_control.reset(seed=42)
+    while not info["done"]:
+        commands = {key: 1 for key in info["ready"]["traffic_light"]}
+        state, info = signal_control.step({"traffic_light": commands})
+
+for before, after in EpisodeReader(recorder.directory).transitions():
+    if after["accepted"]:
+        print(before["time_s"], after["accepted"], after["time_s"])
+```
+
+Use the [human demonstration](examples/data/recording/signal_demonstration.py) to record decisions and the [dataset exporter](examples/data/recording/read_transitions.py) to extract training samples. The [closed-loop example](examples/sim/traffic_light/closed_loop.py) runs an external policy on the same junction. Training, rewards and task-specific termination belong to the wrapper.
+
+| Package | Responsibility |
+| --- | --- |
+| `scenario` | Static road geometry and topology, demand, detectors, event definitions |
+| `sim` | Clock, live lane and edge conditions, aircraft, vehicles, people, signals, events and V2X |
+| `data` | Record interactions, read decisions and analyze traffic statistics |
+
+## Development
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
+ruff check tshub tests examples
+pyright
+sphinx-build -b html docs/source docs/build/html
+python -m build
+```
 
 ## Citation
 
-If you use TransSimHub in your research, please cite our paper ([arXiv:2510.15365](https://arxiv.org/abs/2510.15365)):
+If you use TranSimHub in your research, please cite our paper ([arXiv:2510.15365](https://arxiv.org/abs/2510.15365)):
 
 ```bibtex
 @article{wang2025transimhub,

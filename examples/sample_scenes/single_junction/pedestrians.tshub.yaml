@@ -1,0 +1,9 @@
+version: "3.0"
+name: single_junction
+
+ground:
+  config: pedestrians.sumocfg
+
+modules:
+  vehicle: true
+  person: true

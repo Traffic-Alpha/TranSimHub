@@ -1,0 +1,11 @@
+version: "3.0"
+name: osm_berlin
+
+ground:
+  config: berlin.sumocfg
+  network:
+    poly_file: network/berlin.poly.xml
+    osm_file: network/berlin.osm
+
+modules:
+  vehicle: true

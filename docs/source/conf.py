@@ -1,7 +1,7 @@
 '''
 @Author: WANG Maonan
 @Date: 2023-08-30 20:41:24
-@Description: TransSimHub Documentation
+@Description: TranSimHub Documentation
 @LastEditTime: 2024-08-10 20:49:36
 '''
 # Configuration file for the Sphinx documentation builder.
@@ -12,10 +12,11 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'TransSimHub'
+project = 'TranSimHub'
 copyright = '2023, Traffic-Alpha'
 author = 'Traffic-Alpha'
-release = '0.9'
+from tshub import __version__
+release = __version__
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

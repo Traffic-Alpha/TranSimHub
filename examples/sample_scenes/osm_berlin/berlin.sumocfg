@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OSM 生成的柏林路网 (6 个信号灯路口) + 建筑 poly; 原始数据见 network/berlin.osm -->
+<configuration>
+    <input>
+        <net-file value="network/berlin.net.xml"/>
+        <route-files value="routes/berlin.rou.xml"/>
+        <additional-files value="detectors/e2.add.xml, network/berlin.poly.xml"/>
+    </input>
+</configuration>

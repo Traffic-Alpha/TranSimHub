@@ -1,19 +1,19 @@
 .. _install:
 
-TransSimHub Installation
+TranSimHub Installation
 ============================
 
 Install via GitHub
 --------------------------
 
-You can install `TransSimHub` by cloning the GitHub repository. Follow these steps:
+You can install `TranSimHub` by cloning the GitHub repository. Follow these steps:
 
 1. Clone the GitHub repository:
 
    .. code-block:: bash
 
-      git clone https://github.com/Traffic-Alpha/TransSimHub.git
-      cd TransSimHub
+      git clone https://github.com/Traffic-Alpha/TranSimHub.git
+      cd TranSimHub
 
 2. Install using pip:
 
@@ -21,35 +21,18 @@ You can install `TransSimHub` by cloning the GitHub repository. Follow these ste
 
       pip install -e .
 
-After the installation is complete, you can use the following Python command to check if TransSimHub is installed and view its version:
+After the installation is complete, you can use the following Python command to check if TranSimHub is installed and view its version:
 
 .. code-block:: python
 
    import tshub
    print(tshub.__version__)
 
+Development
+-------------------------
 
-Special Versions
-~~~~~~~~~~~~~~~~
-
-If you want to enable additional features of TransSimHub and install related dependencies, you can use extra parameters. For example, adding `doc` will enable the documentation editing features of TransSimHub:
-
-.. code-block:: bash
-
-   # Install Sphinx and related packages
-   pip install -U -e ".[doc]"
-
-To install **all dependencies** at once, it is highly recommended to use the **all** parameter, as shown below:
+Use Python 3.12. Install ``dev`` for tests, static checks and Sphinx.
 
 .. code-block:: bash
 
-   pip install -U -e ".[all]"
-
-Please note that this may require additional time and resources to install and build the necessary dependencies.
-
-By following these steps, you will successfully install TransSimHub and be ready to use it in your Python environment.
-
-.. note::
-   If you encounter any issues during installation, please refer to the project's GitHub repository for troubleshooting or seek help from the project community.
-
-Next, let’s learn how to use TransSimHub in your projects.
+   python -m pip install -e ".[dev]"

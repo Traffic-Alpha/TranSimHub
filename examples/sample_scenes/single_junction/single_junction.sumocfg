@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 单个信号灯路口 (htddj_gsndj), 带人行道与人行横道; 默认只有车辆, 行人见 routes/pedestrian.rou.xml -->
+<configuration>
+    <input>
+        <net-file value="network/single_junction.net.xml"/>
+        <route-files value="routes/straight.rou.xml"/>
+        <additional-files value="detectors/e1_internal.add.xml, detectors/e2.add.xml"/>
+    </input>
+</configuration>

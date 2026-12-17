@@ -1,0 +1,4 @@
+<additional>
+    <!-- 信号灯 htddj_gsndj 的输出, 写到同一个文件夹中的 tls_switch_states.out.xml -->
+    <timedEvent type="SaveTLSSwitchStates" source="htddj_gsndj" dest="tls_switch_states.out.xml"/>
+</additional>

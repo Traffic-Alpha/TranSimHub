@@ -1,0 +1,4 @@
+<additional>
+    <!-- 信号灯 htddj_gsndj 的输出, 写到同一个文件夹中的 tls_programs.out.xml -->
+    <timedEvent type="SaveTLSProgram" source="htddj_gsndj" dest="tls_programs.out.xml"/>
+</additional>

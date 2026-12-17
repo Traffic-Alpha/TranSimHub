@@ -1,4 +1,4 @@
-TransSimHub 中文文档
+TranSimHub 中文文档
 ==========================
 
 .. toctree:: 
@@ -9,7 +9,5 @@ TransSimHub 中文文档
     installation/index
     sumo_tools/index
     object/index
-    dashboard/index
-    tshub3d_sensors/index
     v2x/index
     stepbystep_tutorial/index
